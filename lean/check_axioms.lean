@@ -1,0 +1,23 @@
+import Dotriacontic12600
+
+#print axioms Dotriacontic12600.S32_homog
+#print axioms Dotriacontic12600.S32_T_act
+#print axioms Dotriacontic12600.hasDerivAt_S32
+#print axioms Dotriacontic12600.hasDerivAt_S32_d
+#print axioms Dotriacontic12600.p1_isRealConicalA1Node
+#print axioms Dotriacontic12600.p2_isRealConicalA1Node
+#print axioms Dotriacontic12600.q1_isRealConicalA1Node
+#print axioms Dotriacontic12600.q2_isRealConicalA1Node
+#print axioms Dotriacontic12600.q3_isRealConicalA1Node
+#print axioms Dotriacontic12600.orbit_p1_card
+#print axioms Dotriacontic12600.orbit_p2_card
+#print axioms Dotriacontic12600.orbit_q1_card
+#print axioms Dotriacontic12600.orbit_q2_card
+#print axioms Dotriacontic12600.orbit_q3_card
+#print axioms Dotriacontic12600.orbits_pairwise_disjoint
+#print axioms Dotriacontic12600.all12600Nodes_card
+#print axioms Dotriacontic12600.det_J_H4_eq_zero_imp_mirror
+#print axioms Dotriacontic12600.det_J_H3_eq_zero_imp_mirror
+#print axioms Dotriacontic12600.exists_12600_real_conical_A1_nodes
+#print axioms Dotriacontic12600.proj_singular_iff_mem_all12600Nodes
+#print axioms Dotriacontic12600.dotriacontic_exact_12600_A1_nodes

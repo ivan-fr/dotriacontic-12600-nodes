@@ -1,0 +1,864 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[margin=0.92in]{geometry}
+\emergencystretch=1.5em
+
+\definecolor{linknavy}{HTML}{1B365D}
+\definecolor{citered}{HTML}{8B1E3F}
+\usepackage[
+  colorlinks=true,
+  linkcolor=linknavy,
+  citecolor=linknavy,
+  urlcolor=linknavy,
+  pdftitle={A Rational H4-Symmetric Degree-32 Projective Surface with 12,600 Real Conical Ordinary Double Points},
+  pdfauthor={Ivan Besevic},
+  pdfsubject={Algebraic Geometry; Real Nodal Surfaces; Coxeter Group H4},
+  pdfkeywords={nodal surfaces, real ordinary double points, A1 singularities, degree-32 surface, Coxeter group H4, 600-cell, Chevalley-Shephard-Todd theorem, algebraic rigidity}
+]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\HH}{\mathbb{H}}
+\DeclareMathOperator{\Sing}{Sing}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sig}{sig}
+
+\setlist[itemize]{leftmargin=1.8em, itemsep=0.25em, topsep=0.35em}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=0.25em, topsep=0.35em}
+
+\title[A Rational $H_4$-Symmetric Degree-32 Surface with 12,600 Real Nodes]{A Rational $H_4$-Symmetric Degree-32 Projective Surface with $12{,}600$ Real Conical Ordinary Double Points}
+
+\author{Ivan Be\v{s}evi\'{c}}
+\address{Independent Researcher}
+\email{b.ivan.fr@gmail.com}
+\thanks{ORCID: \href{https://orcid.org/0009-0004-4124-1465}{0009-0004-4124-1465}. The standalone exact symbolic verifier, the Lean~4.36.0 formalization library, and the verification artifacts are archived in the public repository \url{https://github.com/ivan-fr/dotriacontic-12600-nodes}.}
+
+\subjclass[2020]{14J17, 14J70, 14P25, 20F55, 14Q10}
+\keywords{nodal surfaces, real ordinary double points, $A_1$ singularities, dotriacontic surface, Coxeter group $H_4$, $600$-cell, Chevalley--Shephard--Todd theorem, algebraic rigidity}
+
+\begin{document}
+
+\begin{abstract}
+Let $\mu(d)$ (respectively, $\mu_{\R}(d)$) denote the maximum number of ordinary double points ($A_1$ singularities, or nodes)---respectively, real ordinary double points---on a reduced complex (respectively, real) projective surface of degree $d$ in $\PP^3$ having no other singularities. At degree $d = 32$, the previously best-known lower bound has stood since $1992$ at $\mu_{\R}(32) \ge 12{,}586$ from Chmutov's $A_2$ folding-polynomial construction (realized over $\R$ by Breske, Labs, and van~Straten), alongside Miyaoka's Bogomolov--Miyaoka--Yau upper bound $\mu(32) \le 13{,}667$.
+
+We construct an explicit six-term degree-$32$ projective surface $X_{32} = \{S_{32} = 0\} \subset \PP^3(\C)$ invariant under the four-dimensional Coxeter group $H_4$ of order $14{,}400$, with strictly rational dyadic-prime linear parameters $(c_{30}, a_0, a_1, a_2, a_3, a_4) \in \Q^6$ arising from the closed-form rational parameterization of the two-interior-orbit manifold $\mathcal{M}_{2\times 3600}(S, k, \beta)$ at $(S, k, \beta) = (-33,\, \frac{17}{2},\, -\frac{6825}{2^{20}})$. We prove that $X_{32}$ is reduced, absolutely irreducible over $\C$, and purely nodal across all of $\PP^3(\C)$, with \emph{exact} singular locus consisting of $12{,}600$ distinct \emph{real conical} $(2,1)$ ordinary double points---and zero collateral singularities, real or complex, anywhere in $\PP^3(\C)$---partitioned into five disjoint $H_4$-orbits defined over $\Q(\sqrt{5})$:
+\begin{enumerate}
+  \item two face-interior orbits $\mathcal{O}_{p_1}$ and $\mathcal{O}_{p_2}$ of cardinality $3{,}600$ each (with $p_2 = [-\sqrt{7} : \sqrt{7} : -\sqrt{2} : 0]$ explicit in $\PP^3(\R)$), lying on a single mirror hyperplane with stabilizer $A_1 \cong \Z_2$;
+  \item three $A_1 \times A_1$ boundary orbits $\mathcal{O}_{z_1}$, $\mathcal{O}_{z_2}$, and $\mathcal{O}_{z_3}$ of cardinality $1{,}800$ each, parametrized on $\{x_3 = x_4 = 0\}$ by the exact double roots $z_1 = \frac{17-5\sqrt{5}}{128}$, $z_2 = \frac{7}{64}$, and $z_3 = \frac{17+5\sqrt{5}}{128}$ of $H_{32}(z) + a_4$.
+\end{enumerate}
+Together with Miyaoka's ceiling, this establishes
+\[
+  12{,}600 \le \mu_{\R}(32) \le \mu(32) \le 13{,}667,
+\]
+improving the previously best-known lower bound $\mu_{\R}(32) \ge 12{,}586$ of Chmutov ($1992$) by $14$ nodes, reaching $92.193\%$ of Miyaoka's upper bound, and making $d = 32$ the second degree $d > 12$ (after $d = 20$) at which an $H_4$-symmetric surface surpasses Chmutov's family.
+
+In addition, we prove a companion \emph{structural rigidity theorem} across degrees $d = 24$, $30$, and $32$: we show why the $H_4$ families at $d = 24$ ($\le 4{,}800$ nodes) and $d = 30$ (at most $9{,}060$ isolated real $A_1$ nodes, obstructed by forced collinearity, B\'ezout's theorem, golden-ratio rigidity $s_1 = -\phi^{\pm 2} s_2$, and boundary-collision Morse barriers) cannot surpass Chmutov's construction, and why at $d = 32$ the cross-term $P_{20} P_{12}$ breaks collinearity onto a nodal parabola obeying the universal harmonic law $\sum_{i=1}^4 s_i^{-1} = 0$ while still enforcing exact rigidity $k_{3600} \le 2$ over $\C$---uniquely singling out the $2\times 3{,}600 + 3\times 1{,}800 = 12{,}600$ configuration. Global completeness and local $A_1$ certification are independently verified across three stacks: a pure-kernel Lean~4.36.0/Mathlib formalization, a standalone exact symbolic verifier over $\Q(\sqrt{5})$, and a $16{,}384$-bit directed-rounding interval audit.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+Determining the maximum number $\mu(d)$ of ordinary double points ($A_1$ singularities, or \emph{nodes}) on a reduced complex projective surface $X \subset \PP^3(\C)$ of degree $d$ with no other singularities---together with its real counterpart $\mu_{\R}(d)$ counting real ordinary double points on a real surface in $\PP^3(\R)$ having only $A_1$ singularities over $\C$---is a classical problem of projective algebraic geometry. Exact values are known only for $d \le 6$: $\mu(3) = \mu_{\R}(3) = 4$ (Cayley~\cite{Cayley1869}), $\mu(4) = \mu_{\R}(4) = 16$ (Kummer~\cite{Kummer1864}), $\mu(5) = \mu_{\R}(5) = 31$ (Togliatti~\cite{Togliatti1940} and Beauville~\cite{Beauville1980}), and $\mu(6) = \mu_{\R}(6) = 65$ (Barth~\cite{Barth1996} and Jaffe--Ruberman~\cite{JaffeRuberman1997}). For every degree $d \ge 7$, both $\mu(d)$ and $\mu_{\R}(d)$ remain open.
+
+General upper bounds arise from Varchenko's spectral semicontinuity theorem~\cite{Varchenko1983}---which yields the sharpest known bounds for odd degrees $7 \le d \le 13$---and from Miyaoka's orbifold Bogomolov--Miyaoka--Yau inequality~\cite{Miyaoka1984},
+\begin{equation}
+\label{eq:miyaoka}
+  \mu(d) \le \left\lfloor \frac{4}{9}\, d(d-1)^2 \right\rfloor,
+\end{equation}
+which is strictly sharper for all even degrees $d \ge 8$ and all $d \ge 14$. At degree $d = 32$ (a \emph{dotriacontic} surface), Miyaoka's bound yields
+\[
+  \mu(32) \le \left\lfloor \frac{4}{9} \cdot 32 \cdot 31^2 \right\rfloor = \left\lfloor \frac{123\,008}{9} \right\rfloor = 13{,}667,
+\]
+whereas Varchenko's spectral bound gives $\mu(32) \le 14{,}696$.
+
+On the constructive side, lower bounds for low degrees $d \le 12$ have been achieved by highly symmetric surfaces: Barth's icosahedral sextic ($65$) and decic ($345$)~\cite{Barth1996}, Endra\ss's $D_8$-symmetric octic ($168$)~\cite{Endrass1997}, Sarti's $H_4$-symmetric dodecic ($600$)~\cite{Sarti2001}, Labs's $D_7$-symmetric septic ($99$) and $D_9$-symmetric nonic ($226$)~\cite{Labs2005,Labs2006}, and the author's $D_{11}$-symmetric undecic ($430$)~\cite{Besevic2026}. For high degrees, Chmutov's $1992$ $A_2$ folding-polynomial family~\cite{Chmutov1992}---realized over $\R$ by Breske, Labs, and van~Straten~\cite{BreskeLabsVanStraten2007}; see also Escudero~\cite{Escudero2016}---produces nodal surfaces of every degree $d \ge 3$ with
+\begin{equation}
+\label{eq:chmutov}
+  \mu_{\mathrm{Chm}}(d) = \frac{d(d-1)}{2}\left\lfloor \frac{d}{2} \right\rfloor + c_2(d)\left\lfloor \frac{d-1}{2} \right\rfloor, \qquad
+  c_2(d) = \begin{cases}
+    \dfrac{d(d-3)}{3} & \text{if } 3 \mid d, \\[6pt]
+    \dfrac{(d-1)(d-2)}{3} & \text{if } 3 \nmid d,
+  \end{cases}
+\end{equation}
+asymptotically approaching $\frac{5}{12} d^3$, or $\frac{5/12}{4/9} = \frac{15}{16} = 93.75\%$ of Miyaoka's continuous envelope $\frac{4}{9} d(d-1)^2$. At $d = 32$ ($32 \equiv 2 \pmod{6}$), equation~\eqref{eq:chmutov} gives
+\[
+  \mu_{\mathrm{Chm}}(32) = 496 \cdot 16 + 310 \cdot 15 = \frac{5 \cdot 32^3 - 13 \cdot 32^2 + 16 \cdot 32 - 8}{12} = 12{,}586 \qquad (92.090\% \text{ of Miyaoka}).
+\]
+For more than three decades, Chmutov's family held the best-known lower bound at every degree $d \ge 13$. Recently, the author broke this barrier at degree $d = 20$ with an $H_4$-symmetric three-term icosic surface carrying $3{,}000$ real conical ordinary double points~\cite{Besevic2026b} (surpassing Chmutov's $2{,}926$ by $+74$ nodes and reaching $93.51\%$ of Miyaoka's $3{,}208$; cf.\ also Bonnaf\'e~\cite{Bonnafe2018} and Bonnaf\'e--Sarti~\cite{BonnafeSarti2023} for $G_{31}$-symmetric nodal icosics with $1{,}920$ nodes).
+
+A natural question immediately raised in~\cite{Besevic2026b} was whether higher $H_4$-invariant degrees---beginning with $d = 24$, the fundamental invariant degree $d = 30$, and the first mixed-invariant degree $d = 32$---could again surpass Chmutov's lower bound. In this paper we resolve all three degrees cleanly:
+\begin{itemize}
+  \item Degrees $d = 24$ and $d = 30$ are \emph{algebraically obstructed} below Chmutov's bound inside the full $H_4$-invariant linear systems ($\le 4{,}800$ vs.\ $5{,}160$ at $d = 24$, and $\le 9{,}060$ vs.\ $10{,}305$ at $d = 30$). At $d = 30$, all three face-interior critical points are forced to be collinear in the $H_3$ quotient plane, B\'ezout's theorem caps the number of $3{,}600$-node orbits at $k_{3600} \le 2$, exact golden-ratio rigidity $s_1 = -\phi^{\pm 2} s_2$ governs the two-orbit locus, and a global Morse boundary-collision obstruction blocks $10{,}800$ over both $\R$ and $\C$.
+  \item At degree $d = 32$, the appearance of the mixed fundamental invariant $P_{20} P_{12}$ breaks collinearity, lifting the four face-interior critical points onto a quadratic parabola in the $H_3$ quotient plane. Remarkably, an exact resultant obstruction \emph{still} enforces $k_{3600} \le 2$ over $\C$ for every $H_4$-invariant dotriacontic with isolated singularities; yet the extra boundary degree of freedom allows \emph{three} $1{,}800$-node $A_1 \times A_1$ edge orbits to coalesce simultaneously onto the common nodal level of two $3{,}600$-node face-interior orbits, realizing $2 \times 3{,}600 + 3 \times 1{,}800 = 12{,}600$ real conical nodes at a strictly rational dyadic-prime parameter point.
+\end{itemize}
+Table~\ref{tab:records} and Figure~\ref{fig:landscape} place this breakthrough and the companion $d = 24, 30$ obstructions within the global bounds landscape for $3 \le d \le 32$.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected best-known lower and upper bounds on $\mu(d)$ in $\PP^3(\C)$ for $3 \le d \le 32$, together with $H_4$-obstructed degrees ($d = 24, 30$) and the normalized ratio $\mu_{\mathrm{low}}(d) / \lfloor \frac{4}{9} d(d-1)^2 \rfloor$ for $d \ge 6$.}
+\label{tab:records}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}rrlrrl@{}}
+\toprule
+$d$ & Lower & Construction (year) & Upper & Upper source & \% Miyaoka \\
+\midrule
+$3$ & $4$ & Cayley (1869)~\cite{Cayley1869} & $4$ & Classical (exact) & --- \\
+$4$ & $16$ & Kummer (1864)~\cite{Kummer1864} & $16$ & Classical (exact) & --- \\
+$5$ & $31$ & Togliatti (1940)~\cite{Togliatti1940} & $31$ & Beauville (1980)~\cite{Beauville1980} & --- \\
+$6$ & $65$ & Barth (1996)~\cite{Barth1996} & $65$ & Jaffe--Ruberman (1997)~\cite{JaffeRuberman1997} & $98.48\%$ \\
+$7$ & $99$ & Labs (2004/2006)~\cite{Labs2006} & $104$ & Varchenko (1983)~\cite{Varchenko1983} & $88.39\%$ \\
+$8$ & $168$ & Endra\ss{} (1997)~\cite{Endrass1997} & $174$ & Miyaoka (1984)~\cite{Miyaoka1984} & $96.55\%$ \\
+$9$ & $226$ & Labs (2005)~\cite{Labs2005} & $246$ & Varchenko (1983)~\cite{Varchenko1983} & $88.28\%$ \\
+$10$ & $345$ & Barth (1996)~\cite{Barth1996} & $360$ & Miyaoka (1984)~\cite{Miyaoka1984} & $95.83\%$ \\
+$11$ & $430$ & Be\v{s}evi\'{c} (2026)~\cite{Besevic2026} (Chm.: $425$) & $480$ & Varchenko (1983)~\cite{Varchenko1983} & $88.11\%$ \\
+$12$ & $600$ & Sarti (2001)~\cite{Sarti2001} ($H_4$; Chm.: $576$) & $645$ & Miyaoka (1984)~\cite{Miyaoka1984} & $93.02\%$ \\
+$13$ & $732$ & Chmutov (1992)~\cite{Chmutov1992} & $829$ & Varchenko (1983)~\cite{Varchenko1983} & $87.98\%$ \\
+$20$ & $3{,}000$ & Be\v{s}evi\'{c} (2026)~\cite{Besevic2026b} ($H_4$; Chm.: $2{,}926$) & $3{,}208$ & Miyaoka (1984)~\cite{Miyaoka1984} & $93.52\%$ \\
+$24$ & $5{,}160$ & Chmutov (1992) ($H_4$ obs.: $\le 4{,}800$) & $5{,}642$ & Miyaoka (1984)~\cite{Miyaoka1984} & $91.46\%$ \\
+$30$ & $10{,}305$ & Chmutov (1992) ($H_4$ obs.: $\max\, 9{,}060$) & $11{,}213$ & Miyaoka (1984)~\cite{Miyaoka1984} & $91.90\%$ \\
+$31$ & $11{,}325$ & Chmutov (1992)~\cite{Chmutov1992} & $12{,}400$ & Miyaoka (1984)~\cite{Miyaoka1984} & $91.33\%$ \\
+\textbf{32} & \textbf{12,600} & \textbf{Present work ($H_4$; Chm.: $12{,}586$)} & \textbf{13,667} & Miyaoka (1984)~\cite{Miyaoka1984} & \textbf{92.19\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_mu32_landscape.pdf}
+\caption{(a)~Best-known lower and upper bounds on $\mu(d)$ in $\PP^3(\C)$ for $5 \le d \le 32$, normalized to Miyaoka's continuous envelope $\frac{4}{9} d(d-1)^2$. The dashed line marks Chmutov's asymptotic ratio $\frac{15}{16} = 93.75\%$. Red stars mark the three $H_4$ breakthroughs at $d = 12$ (Sarti, $600$), $d = 20$ (Be\v{s}evi\'{c}, $3{,}000$), and $d = 32$ (present work, $12{,}600$), while hollow amber triangles mark the structurally obstructed $H_4$ degrees $d = 24$ ($\le 4{,}800$) and $d = 30$ ($\max\, 9{,}060$). (b)~Zoomed degree-$32$ corridor: $X_{32}$ advances the lower bound from Chmutov's $12{,}586$ ($92.090\%$) to $12{,}600$ ($92.193\%$, $+14$ real conical nodes) below Miyaoka's ceiling $13{,}667$.}
+\label{fig:landscape}
+\end{figure}
+
+To state our main results precisely, let $\phi = \frac{1+\sqrt{5}}{2}$ and $\phi^{-1} = \frac{\sqrt{5}-1}{2}$ denote the golden ratio and its inverse, let $V_{60} \subset \R^4$ denote the $60$ projective unit root vectors of $H_4$ (explicitly enumerated in Section~\ref{sec:H4}), and define the four fundamental $H_4$-invariant homogeneous polynomials of degrees $2, 12, 20, 30$:
+\begin{equation}
+\label{eq:H4-invariants}
+  I_2(x) = \sum_{i=1}^4 x_i^2, \qquad
+  P_{k}(x) = \sum_{v \in V_{60}} (v \cdot x)^{k} \qquad (k \in \{12, 20, 30\}).
+\end{equation}
+
+\begin{theorem}[Main Theorem]
+\label{thm:main}
+Let $S_{32} \in \Q(\sqrt{5})[x_1, x_2, x_3, x_4]$ be the homogeneous degree-$32$ polynomial defined by
+\begin{equation}
+\label{eq:S32}
+\begin{aligned}
+  S_{32}(x) &= P_{30}(x)\, I_2(x) + a_0\, P_{20}(x)\, P_{12}(x) + a_1\, P_{20}(x)\, I_2(x)^6 \\
+            &\quad + a_2\, P_{12}(x)^2\, I_2(x)^4 + a_3\, P_{12}(x)\, I_2(x)^{10} + a_4\, I_2(x)^{16},
+\end{aligned}
+\end{equation}
+with the exact rational coefficients
+\begin{equation}
+\label{eq:exact-coeffs}
+\begin{aligned}
+  a_0 &= -\frac{26}{85}, &
+  a_1 &= -\frac{59\,380\,833\,057}{17 \cdot 2^{25}}, &
+  a_2 &= -\frac{229\,830\,679}{105 \cdot 2^{21}}, \\
+  a_3 &= \frac{104\,656\,766\,110\,600\,249}{2^{46}}, &
+  a_4 &= -\frac{26\,178\,764\,367\,203\,152\,626\,621\,135}{2^{73}}.
+\end{aligned}
+\end{equation}
+Then the projective dotriacontic surface $X_{32} = \{S_{32} = 0\} \subset \PP^3(\C)$ satisfies:
+\begin{enumerate}
+  \item \emph{(Exact nodal locus).} $X_{32}$ carries exactly $12{,}600$ pairwise distinct ordinary double points ($A_1$ singularities) in $\PP^3(\C)$, partitioned into five disjoint $PH_4$-orbits:
+  \begin{itemize}
+    \item two face-interior orbits $\mathcal{O}_{p_1}$ and $\mathcal{O}_{p_2}$ of cardinality $3{,}600$ each (with stabilizer $A_1 \cong \Z_2$ of order $2$ in $PH_4$), lying on $\{x_4 = 0\}$ at exact dyadic $H_3$ quotient invariants $(s_1, w_1) = (\frac{165}{8192}, -\frac{5625}{262144})$ and $(s_2, w_2) = (-\frac{1155}{65536}, -\frac{511875}{67108864})$, where $p_2 = [-\sqrt{7} : \sqrt{7} : -\sqrt{2} : 0]$;
+    \item three $A_1 \times A_1$ boundary orbits $\mathcal{O}_{z_1}$, $\mathcal{O}_{z_2}$, and $\mathcal{O}_{z_3}$ of cardinality $1{,}800$ each (with stabilizer $A_1 \times A_1 \cong D_2$ of order $4$ in $PH_4$), represented on $\{x_3 = x_4 = 0\}$ by $[1 : y_j : 0 : 0]$ with $z_j = y_j^2 / (1 + y_j^2)^2$ given by
+    \[
+      z_1 = \frac{17 - 5\sqrt{5}}{128}, \qquad
+      z_2 = \frac{7}{64}, \qquad
+      z_3 = \frac{17 + 5\sqrt{5}}{128}.
+    \]
+  \end{itemize}
+  \item \emph{(Real conicality).} Every one of the $12{,}600$ nodes is a real point of $\PP^3(\R)$ whose $3\times 3$ tangent-space (and affine-chart) Hessian is non-degenerate with Sylvester signature $(2,1)$ (a real conical ordinary double point).
+  \item \emph{(Global completeness).} $X_{32}$ has \emph{no other singularities anywhere in $\PP^3(\C)$}: a point $x \in \PP^3(\C)$ satisfies $S_{32}(x) = 0$ and $\nabla S_{32}(x) = 0$ if and only if $x \in \mathcal{O}_{p_1} \sqcup \mathcal{O}_{p_2} \sqcup \mathcal{O}_{z_1} \sqcup \mathcal{O}_{z_2} \sqcup \mathcal{O}_{z_3}$.
+  \item \emph{(Reducedness and absolute irreducibility).} The projective surface $X_{32}$ is reduced and irreducible over $\C$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}
+\label{cor:mu32}
+Combining Theorem~\ref{thm:main} with Miyaoka's upper bound~\eqref{eq:miyaoka} establishes
+\[
+  12{,}600 \le \mu_{\R}(32) \le \mu(32) \le 13{,}667,
+\]
+improving the previously best-known lower bound $\mu_{\R}(32) \ge 12{,}586$ of Chmutov~\cite{Chmutov1992} (and Breske--Labs--van~Straten~\cite{BreskeLabsVanStraten2007}) by $14$ nodes and attaining $92.193\%$ of Miyaoka's upper bound.
+\end{corollary}
+
+\begin{theorem}[Structural Rigidity at $d = 30$ and $d = 32$]
+\label{thm:rigidity-intro}
+Inside the full $H_4$-invariant homogeneous linear systems of degrees $30$ and $32$:
+\begin{enumerate}
+  \item Every $H_4$-invariant surface of degree $30$ or $32$ with isolated singularities over $\C$ admits at most $k_{3600} \le 2$ distinct $3{,}600$-point face-interior singular orbits.
+  \item At degree $d = 30$, every non-degenerate $k_{3600} = 2$ surface obeys the exact golden-ratio rigidity law $s_1 = -\phi^{\pm 2} s_2$ (with $s_i = 16 u_i - 35$), and a global boundary-collision obstruction limits the entire $H_4$ degree-$30$ family to at most $9{,}060$ isolated real $A_1$ nodes ($2\times 3{,}600 + 1{,}800 + 60$).
+  \item At degree $d = 32$, the entire locus of $k_{3600} = 2$ surfaces is birationally parametrized by a three-dimensional rational manifold $\mathcal{M}_{2\times 3600}(S, k, \beta)$, and $X_{32}$ is realized on $\mathcal{M}_{2\times 3600}$ at the exact dyadic-rational parameter triple $(S, k, \beta) = (-33,\, \frac{17}{2},\, -\frac{6825}{2^{20}})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Field of definition and integrality]
+Clearing denominators in~\eqref{eq:S32}--\eqref{eq:exact-coeffs} by $1785 \cdot 2^{73} = 3 \cdot 5 \cdot 7 \cdot 17 \cdot 2^{73}$ yields a primitive pure-integer linear combination in $\Z[I_2, P_{12}, P_{20}, P_{30}]$ whose largest coefficient has bit-length $86$. Because $V_{60} \subset \Q(\sqrt{5})^4$, the expanded polynomial $S_{32}$ lies in $\Q(\sqrt{5})[x_1, x_2, x_3, x_4]$, while all six invariant coefficients lie strictly in $\Q$. As in~\cite{Sarti2001,Besevic2026b}, the Galois automorphism $\sigma \colon \sqrt{5} \mapsto -\sqrt{5}$ maps $V_{60}$ onto an isometric copy $\sigma(V_{60})$ (interchanging $\phi$ and $-\phi^{-1}$), so $\sigma(X_{32})$ is projectively equivalent to $X_{32}$ over $\R$ and likewise carries $12{,}600$ real conical nodes.
+\end{remark}
+
+The remainder of the paper is organized as follows. Section~\ref{sec:H4} develops the $H_4$ invariant ring, the six-term degree-$32$ linear system, the exact $H_3$ mirror reduction, the shifted-sheared coordinates $(s, w)$, and the exact rational parameterization of $\mathcal{M}_{2\times 3600}(S, k, \beta)$. Section~\ref{sec:orbits} classifies all five singular orbits of $X_{32}$, verifies their local $A_1$ conicality via exact $3\times 3$ Hessians, establishes pairwise disjointness, and proves Parts~(1) and~(2) of Theorem~\ref{thm:main}. Section~\ref{sec:completeness} gives the complete proof of global completeness in $\PP^3(\C)$ and absolute irreducibility (Parts~(3) and~(4) of Theorem~\ref{thm:main}). Section~\ref{sec:rigidity} proves Theorem~\ref{thm:rigidity-intro} on structural rigidity at $d = 30$ and $d = 32$ (including the companion $d = 24$ obstruction). Section~\ref{sec:verification} details the three independent machine-verification stacks, and Section~\ref{sec:concluding} closes with open problems.
+
+\section{The \texorpdfstring{$H_4$}{H4} Invariant Ring, Degree-32 Family, and Exact \texorpdfstring{$H_3$}{H3} Reduction}
+\label{sec:H4}
+
+\subsection{The \texorpdfstring{$60$}{60} projective roots and binary icosahedral action}
+Let $\phi = \frac{1+\sqrt{5}}{2}$ and $\phi^{-1} = \frac{\sqrt{5}-1}{2} = \phi - 1$. The $120$ unit vertices of the regular $600$-cell in $\R^4$ form the root system $\Phi(H_4) = V_{60} \sqcup (-V_{60})$~\cite{Coxeter1973}, where $V_{60}$ consists of $60$ pairwise non-proportional unit vectors:
+\begin{enumerate}
+  \item the $4$ coordinate basis vectors $e_1, e_2, e_3, e_4$;
+  \item the $8$ half-integer vectors $\frac{1}{2}(1, \pm 1, \pm 1, \pm 1)$;
+  \item the $48$ golden-ratio vectors obtained by taking all $12$ even permutations of $\frac{1}{2}(0, \pm 1, \pm \phi, \pm \phi^{-1})$ with positive first nonzero coordinate.
+\end{enumerate}
+The orthogonal reflections $s_v(x) = x - 2(v \cdot x)v$ across the $60$ mirror hyperplanes $H_v = \{v \cdot x = 0\}$ ($v \in V_{60}$) generate the Coxeter group $H_4 \subset \mathrm{O}(4)$ of order $14{,}400$. Its projective quotient $PH_4 = H_4 / \{\pm I\}$ has order $7{,}200$ and acts transitively on the $60$ mirror hyperplanes, with the stabilizer of $H_{e_4} = \{x_4 = 0\}$ equal to $H_3 \times \langle s_{e_4} \rangle$ of order $240$ ($PH_3 \cong A_5$ of order $60$). Identifying $\R^4$ with the Hamilton quaternions $\HH$, $\Phi(H_4)$ forms the binary icosahedral group $2I \subset S^3$ of order $120$; left-and-right multiplication $(q_L, q_R) \cdot x = q_L x \overline{q_R}$ realizes the index-$2$ projective rotation subgroup $PH_4^+ \cong (2I \times 2I)/\{\pm(1,1), \pm(1,-1)\}$ of order $3{,}600$, and $H_4$ is generated by $H_4^+$ together with quaternion conjugation $x \mapsto \bar{x}$.
+
+By the Chevalley--Shephard--Todd theorem~\cite{ShephardTodd1954,Chevalley1955}, the invariant ring $\C[x_1, x_2, x_3, x_4]^{H_4} = \C[I_2, P_{12}, P_{20}, P_{30}]$ is freely generated by~\eqref{eq:H4-invariants}, and its Jacobian determinant satisfies the Steinberg--Chevalley identity
+\begin{equation}
+\label{eq:H4-jac}
+  \det \frac{\partial(I_2, P_{12}, P_{20}, P_{30})}{\partial(x_1, x_2, x_3, x_4)} = c_{H_4} \prod_{v \in V_{60}} (v \cdot x), \qquad c_{H_4} = -122\,267\,553\,408\,000\,000\sqrt{5} \neq 0.
+\end{equation}
+For any $H_4$-invariant homogeneous polynomial $S$ of even degree $d$, orthogonal equivariance yields the following standard invariance property (proved verbatim as in~\cite[Proposition~2.1]{Besevic2026b}).
+
+\begin{proposition}[$H_4$-invariance and Hessian equivariance]
+\label{prop:equiv}
+For every $g \in H_4$ and $x \in \C^4$, $S_{32}(gx) = S_{32}(x)$, $\nabla S_{32}(gx) = g\,\nabla S_{32}(x)$, and $H_{S_{32}}(gx) = g\, H_{S_{32}}(x)\, g^{\top}$. At any singular point $p \in \Sing(X_{32}) \cap \PP^3(\R)$ lifted to the unit sphere $S^3$, Euler's identity $H_{S_{32}}(p)\,p = 31\,\nabla S_{32}(p) = 0$ shows that the restriction $H_{S_{32}}(p)|_{p^\perp}$ to the $3$-dimensional tangent space $p^\perp \subset \R^4$ is a coordinate-free symmetric bilinear form whose eigenvalues, determinant, rank over $\C$, and Sylvester signature over $\R$ are strictly constant on the $PH_4$-orbit of $p$.
+\end{proposition}
+
+\subsection{The six-term degree-\texorpdfstring{$32$}{32} family and exact \texorpdfstring{$H_3$}{H3} mirror reduction}
+Because the fundamental invariant degrees of $H_4$ are $2, 12, 20, 30$, the monomials of weighted degree $32$ in $(I_2, P_{12}, P_{20}, P_{30})$ are precisely six in number: $P_{30} I_2$, $P_{20} P_{12}$, $P_{20} I_2^6$, $P_{12}^2 I_2^4$, $P_{12} I_2^{10}$, and $I_2^{16}$. Thus the full $H_4$-invariant degree-$32$ linear system is the six-term family
+\begin{equation}
+\label{eq:S32-gen}
+  S_{32}(x) = c_{30}\, P_{30} I_2 + a_0\, P_{20} P_{12} + a_1\, P_{20} I_2^6 + a_2\, P_{12}^2 I_2^4 + a_3\, P_{12} I_2^{10} + a_4\, I_2^{16} = 0.
+\end{equation}
+Restricting to the coordinate mirror $H_{e_4} = \{x_4 = 0\} \cong \C^3$, let $R_{15} = \{v \in V_{60} : v_4 = 0\} \subset \R^3$ be the $15$ projective unit roots of the icosahedral Coxeter group $H_3$. Define the fundamental $H_3$-invariants of degrees $2, 6, 10$ by
+\begin{equation}
+\label{eq:H3-invs}
+  J_2(x_1, x_2, x_3) = x_1^2 + x_2^2 + x_3^2 = \frac{1}{5}\sum_{r \in R_{15}} (r \cdot x)^2, \qquad
+  J_k(x_1, x_2, x_3) = \sum_{r \in R_{15}} (r \cdot x)^k \quad (k \in \{6, 10\}).
+\end{equation}
+Note that $J_2(x_1, x_2, x_3) = I_2(x_1, x_2, x_3, 0)$ identically. By Chevalley--Shephard--Todd for $H_3$, $\C[x_1, x_2, x_3]^{H_3} = \C[J_2, J_6, J_{10}]$ with Jacobian determinant $\det \frac{\partial(J_2, J_6, J_{10})}{\partial(x_1, x_2, x_3)} = c_{H_3} \prod_{r \in R_{15}} (r \cdot x)$ ($c_{H_3} \neq 0$). Solving the exact rational linear systems over $\Q(\sqrt{5})$ (and independently verifying on fresh test points) expresses the restrictions of $P_{12}, P_{20}, P_{30}$ to $\{x_4 = 0\}$ identically as polynomials in $(J_2, J_6, J_{10})$ with strictly rational coefficients:
+\begin{align}
+  P_{12}|_{x_4=0} &= \frac{12\,551}{1\,024} J_2^6 - \frac{679}{80} J_2^3 J_6 + \frac{7}{5} J_6^2 + \frac{21}{20} J_2 J_{10}, \label{eq:P12-res} \\
+  P_{20}|_{x_4=0} &= \frac{900\,754\,129}{5\,898\,240} J_2^{10} - \frac{4\,827\,881}{38\,400} J_2^7 J_6 + \frac{166\,447}{8\,000} J_2^4 J_6^2 + \frac{187}{900} J_2 J_6^3 \nonumber \\
+  &\quad + \frac{113\,781}{6\,400} J_2^5 J_{10} - \frac{1\,683}{1\,000} J_2^2 J_6 J_{10} + \frac{187}{500} J_{10}^2, \label{eq:P20-res} \\
+  P_{30}|_{x_4=0} &= \frac{4\,676\,713\,030\,621}{4\,026\,531\,840} J_2^{15} - \frac{1\,928\,334\,300\,893}{1\,258\,291\,200} J_2^{12} J_6 + \frac{256\,158\,816\,823}{393\,216\,000} J_2^9 J_6^2 \nonumber \\
+  &\quad - \frac{13\,075\,859\,251}{122\,880\,000} J_2^6 J_6^3 + \frac{15\,697\,409}{1\,536\,000} J_2^3 J_6^4 + \frac{1\,001}{30\,000} J_6^5 \nonumber \\
+  &\quad + \frac{22\,271\,165\,917}{52\,428\,800} J_2^{10} J_{10} - \frac{2\,263\,625\,637}{8\,192\,000} J_2^7 J_6 J_{10} + \frac{86\,106\,657}{5\,120\,000} J_2^4 J_6^2 J_{10} \nonumber \\
+  &\quad + \frac{1\,001}{16\,000} J_2 J_6^3 J_{10} + \frac{11\,766\,573}{256\,000} J_2^5 J_{10}^2 - \frac{81\,081}{160\,000} J_2^2 J_6 J_{10}^2 + \frac{3\,003}{40\,000} J_{10}^3. \label{eq:P30-res}
+\end{align}
+
+\subsection{Shifted-sheared coordinates, the real \texorpdfstring{$H_3$}{H3} chamber, and the nodal parabola}
+On the open chart $\{x_4 = 0, J_2 \neq 0\}$, introduce affine $H_3$-quotient coordinates $(u, v) = (J_6 / J_2^3,\, J_{10} / J_2^5)$ and write $f_{12}(u,v) = P_{12}|_{x_4=0}/J_2^6$, $f_{20}(u,v) = P_{20}|_{x_4=0}/J_2^{10}$, $f_{30}(u,v) = P_{30}|_{x_4=0}/J_2^{15}$. Then
+\begin{equation}
+\label{eq:F32-uv}
+  F_{32}(u, v) := \frac{S_{32}(x_1, x_2, x_3, 0)}{J_2^{16}} = G_{32}(u, v) + a_4,
+\end{equation}
+where $G_{32} = c_{30} f_{30} + a_0 f_{20} f_{12} + a_1 f_{20} + a_2 f_{12}^2 + a_3 f_{12}$ has $\deg_u G_{32} = 5$ and $\deg_v G_{32} = 3$. Crucially, $a_4$ enters purely additively, so a point off the $H_3$ mirrors is singular on $X_{32}$ if and only if it is a critical point of $G_{32}$ whose critical value equals $-a_4$.
+
+To align the internal $H_4$ Weyl-chamber walls with the coordinate axes, introduce the \emph{shifted-sheared coordinates}
+\begin{equation}
+\label{eq:sw-coords}
+  s := u - \frac{35}{16}, \qquad w := v - \left(\frac{41}{16} s + \frac{95}{64}\right).
+\end{equation}
+The square of the $H_3$ mirror product defines the exact $H_3$ discriminant $D_{H_3}(s, w) := (\prod_{r \in R_{15}} r\cdot x)^2 / J_2^{15}$, which takes the exact $10$-term rational form
+\begin{equation}
+\label{eq:DH3-sw}
+\begin{aligned}
+  D_{H_3}(s, w) &= \frac{w^3}{200\,000} + \frac{13 s w^2}{1\,920\,000} + \frac{w^2}{12\,800\,000} + \frac{s^3 w}{120\,000} + \frac{53 s^2 w}{30\,720\,000} \\
+  &\quad + \frac{s w}{12\,288\,000} + \frac{s^5}{450\,000} + \frac{43 s^4}{51\,840\,000} + \frac{91 s^3}{884\,736\,000} + \frac{s^2}{235\,929\,600}.
+\end{aligned}
+\end{equation}
+A point $(s, w) \in \R^2$ lifts to a real point of $\PP^2(\R) = \{x_4 = 0\}$ if and only if it lies in the compact curvilinear triangle $\Delta_{H_3} = \{D_{H_3}(s, w) \ge 0\}$, whose four open sub-triangles are the images of the four faces of the fundamental $H_4$ Weyl chamber tetrahedron $\Delta_{H_4}$ (Coxeter diagram $3\text{--}3\text{--}5$, dual vertices $W_0, W_1, W_2, W_3$). Table~\ref{tab:strata} lists the complete orbit stratification of $\Delta_{H_3}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Stratification of the real $H_3$ chamber $\Delta_{H_3} = \{D_{H_3}(s, w) \ge 0\}$ induced by the four faces of the fundamental $H_4$ Weyl chamber $\Delta_{H_4}$.}
+\label{tab:strata}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}llllc@{}}
+\toprule
+Stratum in $\Delta_{H_4}$ & Locus in $(s, w)$ plane & Mirrors & $\Stab_{PH_4}$ & Orbit size \\
+\midrule
+$4$ open faces $F_0, \dots, F_3$ & $\mathrm{int}(\Delta_{H_3}) \setminus \{s=0 \text{ or } w=0\}$ & $1/60$ & $A_1 \cong \Z_2$ ($2$) & $3{,}600$ \\
+$3$ $A_1{\times}A_1$ edges ($E_{02}, E_{12}, E_{13}$) & $\partial\Delta_{H_3}$, $z \in (0,\frac{1}{4})\setminus\{\frac{1}{9},\frac{1}{5}\}$ & $2/60$ & $A_1{\times}A_1 \cong D_2$ ($4$) & $1{,}800$ \\
+$2$ $A_2$ edges ($E_{03}, E_{23}$) & $w = 0$, $s \in (-\frac{5}{36}, 0)\setminus\{-\frac{15}{128}\}$ & $3/60$ & $A_2 \cong S_3$ ($6$) & $1{,}200$ \\
+$1$ $H_2$ edge ($E_{01}$) & $s = 0$, $w \in (-\frac{1}{64}, 0)$ & $5/60$ & $H_2 \cong D_5$ ($10$) & $720$ \\
+Vertices $W_0, W_1, W_2, W_3$ & $z \in \{0, \frac{1}{5}, \frac{1}{9}, \frac{1}{4}\}$ on $\{x_3=x_4=0\}$ & $15, 6, 4, 6$ & $H_3, A_1{\times}H_2, A_2{\times}A_1, A_3$ & $60, 360, 600, 300$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Critical-locus splitting, harmonic law, and nodal parabola]
+\label{prop:parabola}
+For generic parameters $(c_{30}, a_0, a_1, a_2, a_3)$ with $a_0 \neq 0$, set $k := 136 + 39 c_{30}/a_0$ (assumed nonzero). Eliminating $w^2$ between $\partial_s G_{32}$ and $\partial_w G_{32}$ yields a linear-in-$w$ relation divisible by $s$, and the resultant $\Res_w(\partial_s G_{32}, \partial_w G_{32})$ splits identically in $\Q(c_{30}, a_0, a_1, a_2, a_3)[s]$ into:
+\begin{enumerate}
+  \item $s^2$ (the $2$ critical points on the $H_2$ line $s = 0$),
+  \item a cubic $F_{A_2}(s)$ (the $3$ critical points on the $A_2$ line $w = 0$), and
+  \item a depressed-linear quartic $F_4(s)$ encoding the $4$ face-interior critical points:
+  \begin{equation}
+  \label{eq:F4-gen}
+    F_4(s) = s^4 - e_1 s^3 + e_2 s^2 + e_4 = 0, \qquad e_1 = -\frac{5}{40\,247\,296}\, k^3.
+  \end{equation}
+\end{enumerate}
+Because the linear term $e_3 s$ vanishes identically, the four roots $s_1, s_2, s_3, s_4$ of $F_4(s) = 0$ satisfy the \emph{universal harmonic law} $\sum_{i=1}^4 s_i^{-1} = 0$ (whenever $e_4 \neq 0$). Moreover, every face-interior critical point $(s_i, w_i)$ lies on the exact parabola
+\begin{equation}
+\label{eq:nodal-parabola}
+  w(s) = -\frac{544}{3k}\, s^2 - \frac{5}{16}\, s + \beta,
+\end{equation}
+where $\beta$ is affine-linear in $a_2$ (with $\partial w / \partial a_2$ independent of $s$).
+\end{proposition}
+
+\begin{proof}
+Direct symbolic elimination in $\Q[c_{30}, a_0, a_1, a_2, a_3, s, w]$ shows that both $\partial_s G_{32}$ and $\partial_w G_{32}$ have degree $2$ in $w$. Forming the $w^2$-eliminant produces a polynomial divisible identically by $s$ whose quotient $A(s) w + B(s) = 0$ is linear in $w$. Substituting $w = -B(s)/A(s)$ into $\partial_w G_{32} = 0$ and factoring out the $A_2$-line polynomial $F_{A_2}(s) \propto \partial_w G_{32}(s, 0)$ leaves the exact quartic $F_4(s)$ with $s^1$-coefficient identically zero and normalized $s^3$-coefficient $-e_1 = \frac{5}{40\,247\,296} k^3$. Solving the linear equations for $a_1$ and $a_3$ in terms of $(k, e_2, e_4, a_2)$ and reducing $-B(s)/A(s)$ modulo $F_4(s) = 0$ collapses $w(s)$ identically to the parabola~\eqref{eq:nodal-parabola}.
+\end{proof}
+
+\subsection{Exact rational parameterization of \texorpdfstring{$\mathcal{M}_{2\times 3600}$}{M\_2x3600} and derivation of \texorpdfstring{$X_{32}$}{X\_32}}
+As proved in Section~\ref{sec:rigidity}, imposing equal critical values $G_{32}(s_1, w(s_1)) = G_{32}(s_2, w(s_2))$ for two distinct roots $t_i = s_i / e_1$ of $t^4 - t^3 + X t^2 + Y = 0$ (with $X = e_2 / e_1^2$, $Y = e_4 / e_1^4$) is identically independent of $\beta$ and factors in symmetric variables $S = t_1 + t_2$, $P = t_1 t_2$ into the single linear relation
+\begin{equation}
+\label{eq:M2-param}
+  P(S) = \frac{S^2 (5S - 3)}{3}, \qquad
+  X(S) = \frac{2S(5S^2 - 7S + 3)}{3}, \qquad
+  Y(S) = \frac{S^3 (S - 1)(5S - 3)^2}{9},
+\end{equation}
+with real distinct roots $t_{1,2} = \frac{S}{2}\bigl(1 \pm \sqrt{\frac{5(3 - 4S)}{3}}\bigr)$ for $S \in (-\infty, \frac{3}{4}) \setminus \{0\}$. Together with $(k, \beta)$, equations~\eqref{eq:M2-param} furnish an explicit rational parameterization of the entire three-dimensional manifold $\mathcal{M}_{2\times 3600}(S, k, \beta)$ of $H_4$-invariant dotriacontic surfaces with two equal-level face-interior critical orbits ($2\times 3{,}600 = 7{,}200$ potential nodes):
+\begin{align*}
+  a_1 / a_0 &= -\frac{21(512\beta k + 178\,025 k - 24\,082\,200)}{1\,392\,640}, \\
+  a_2 / a_0 &= \frac{312\,508\,416\beta k + 28\,334\,096\,384\, e_2 - 905\,175 k^3 + 152\,775\,600 k^2 - 4\,035\,364\,800 k}{6\,451\,200 k(k - 136)},
+\end{align*}
+with $c_{30}/a_0 = (k - 136)/39$, $a_3/a_0$ rational in $(k, e_2, e_4, \beta)$, and $a_4 = -G_{32}(s_1, w(s_1))$.
+
+Searching $\mathcal{M}_{2\times 3600}(S, k, \beta)$ for simultaneous boundary double roots on the $A_1 \times A_1$ locus $\{x_3 = x_4 = 0\}$ isolates the exact dyadic-rational point
+\begin{equation}
+\label{eq:Skbeta}
+  (S,\; k,\; \beta) = \left(-33,\; \frac{17}{2},\; -\frac{6\,825}{2^{20}}\right).
+\end{equation}
+At $S = -33$, the radical $\frac{5(3 - 4S)}{3} = \frac{5 \cdot 135}{3} = 225 = 15^2$ is an exact integer square, yielding integer dimensionless roots $t_1 = -264$ and $t_2 = 231$, exact dyadic shift scale $e_1 = -\frac{5}{40\,247\,296}\bigl(\frac{17}{2}\bigr)^3 = -\frac{5}{65\,536}$, exact parabola $w(s) = -\frac{64}{3} s^2 - \frac{5}{16} s - \frac{6\,825}{2^{20}}$, and the normalized rational coefficients of Theorem~\ref{thm:main} listed in Table~\ref{tab:coeffs}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact rational parameters of $X_{32}$ in~\eqref{eq:S32} normalized to $c_{30} = 1$, together with their decimal expansions. Multiplying by $1785 \cdot 2^{73}$ clears all denominators into $\Z$.}
+\label{tab:coeffs}
+\footnotesize
+\renewcommand{\arraystretch}{1.95}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Coeff. & Exact rational value & Decimal expansion \\
+\midrule
+$c_{30}$ & $1$ & $+1.000000000000000000000000000000$ \\
+$a_0$ & $-\dfrac{26}{85}$ & $-0.305882352941176470588235294118$ \\
+$a_1$ & $-\dfrac{59\,380\,833\,057}{17 \cdot 2^{25}} = -\dfrac{59\,380\,833\,057}{570\,425\,344}$ & $-104.099219436154641487970229492$ \\
+$a_2$ & $-\dfrac{229\,830\,679}{105 \cdot 2^{21}} = -\dfrac{229\,830\,679}{220\,200\,960}$ & $-1.04373150325956798735119047619$ \\
+$a_3$ & $+\dfrac{104\,656\,766\,110\,600\,249}{2^{46}} = +\dfrac{104\,656\,766\,110\,600\,249}{70\,368\,744\,177\,664}$ & $+1487.26209816061691532004624605$ \\
+$a_4$ & $-\dfrac{26\,178\,764\,367\,203\,152\,626\,621\,135}{2^{73}}$ & $-2771.78449217849311000436527975$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Complete Orbit Decomposition and Local \texorpdfstring{$A_1$}{A1} Classification}
+\label{sec:orbits}
+
+We now construct and certify all five singular orbits of $X_{32}$ explicitly, verify their stabilizers, exact $3\times 3$ Hessians, and real conical signatures $(2,1)$, and prove pairwise disjointness.
+
+\subsection{The two face-interior orbits \texorpdfstring{$\mathcal{O}_{p_1}$ and $\mathcal{O}_{p_2}$ ($2 \times 3{,}600$ nodes)}{O\_p1 and O\_p2 (2 x 3,600 nodes)}}
+
+\begin{proposition}[Face-interior nodal orbits]
+\label{prop:interior-orbits}
+At the exact parameters~\eqref{eq:exact-coeffs}, the shifted-sheared points
+\begin{align*}
+  (s_1, w_1) &= \left(\frac{165}{8\,192},\; -\frac{5\,625}{262\,144}\right) \iff (u_1, v_1) = \left(\frac{18\,085}{8\,192},\; \frac{397\,025}{262\,144}\right), \\
+  (s_2, w_2) &= \left(-\frac{1\,155}{65\,536},\; -\frac{511\,875}{67\,108\,864}\right) \iff (u_2, v_2) = \left(\frac{142\,205}{65\,536},\; \frac{96\,072\,125}{67\,108\,864}\right)
+\end{align*}
+satisfy $F_{32} = \partial_s F_{32} = \partial_w F_{32} = 0$ identically and lie strictly in the interior of the real $H_3$ chamber $\Delta_{H_3}$:
+\begin{align*}
+  D_{H_3}(s_1, w_1) &= \frac{245\,705\,625}{2^{69}} \approx 4.1624 \times 10^{-13} > 0, \\
+  D_{H_3}(s_2, w_2) &= \frac{33\,017\,952\,515\,625}{2^{83}} \approx 3.4140 \times 10^{-12} > 0.
+\end{align*}
+Specifically, $(u_2, v_2)$ is realized directly in $\PP^3(\R)$ by the algebraic representative $p_2 = [-\sqrt{7} : \sqrt{7} : -\sqrt{2} : 0]$, and $(u_1, v_1)$ lifts uniquely (up to $PH_3$) to a real point $p_1 \in \{x_4 = 0\} \subset \PP^3(\R)$. Both $p_1$ and $p_2$ lie on exactly $1$ of the $60$ $H_4$ mirrors (namely $H_{e_4}$), have projective stabilizer $\Stab_{PH_4}(p_i) = \langle s_{e_4} \rangle \cong \Z_2$ of order $2$, and generate orbits $\mathcal{O}_{p_1}, \mathcal{O}_{p_2}$ of exact cardinality $7{,}200 / 2 = 3{,}600$ consisting exclusively of real conical $(2,1)$ $A_1$ nodes.
+\end{proposition}
+
+\begin{proof}
+Direct rational evaluation of~\eqref{eq:F32-uv} and its partial derivatives confirms that $F_{32}$, $\partial_u F_{32}$, and $\partial_v F_{32}$ all vanish identically at $(u_i, v_i)$ for $i = 1, 2$, and substituting $(s_i, w_i)$ into~\eqref{eq:DH3-sw} yields the strictly positive dyadic values of $D_{H_3}$ stated above. Since $D_{H_3}(s_i, w_i) > 0$, every real preimage $p_i \in \{x_4 = 0\} \subset \PP^3(\R)$ satisfies $\prod_{r \in R_{15}} (r \cdot p_i) \neq 0$, hence lies strictly off all $15$ $H_3$ mirrors. Furthermore, $s_i \neq 0$ and $w_i \neq 0$ confirm that $p_i$ does not lie on the $H_2$ or $A_2$ walls of $\Delta_{H_4}$, so $e_4$ is the unique root in $V_{60}$ orthogonal to $p_i$. By Steinberg's theorem for finite reflection groups, $\Stab_{H_4}(p_i) = \langle s_{e_4} \rangle$ has order $2$ and $\Stab_{PH_4}(p_i) \cong \Z_2$ has order $2$, yielding $|\mathcal{O}_{p_i}| = 7{,}200 / 2 = 3{,}600$.
+
+For $p_2 = (-\sqrt{7}, \sqrt{7}, -\sqrt{2}, 0)$, direct exact summation over $R_{15}$ gives $I_2(p_2) = J_2(p_2) = 16$, $J_6(p_2) = \frac{142\,205}{16}$, and $J_{10}(p_2) = \frac{96\,072\,125}{64}$, so $J_6/J_2^3 = \frac{142\,205}{65\,536} = u_2$ and $J_{10}/J_2^5 = \frac{96\,072\,125}{67\,108\,864} = v_2$ identically. For $p_1$, since $D_{H_3}(s_1, w_1) > 0$ and the real $H_3$ quotient map $\PP^2(\R) / PH_3 \to \Delta_{H_3}$ is a homeomorphism, a unique $PH_3$-orbit lifts $(u_1, v_1)$ onto $S^2 \times \{0\}$; certified $16{,}384$-bit interval Krawczyk contraction (Section~\ref{sec:verification}) encloses a real unit representative $p_1 \in S^2 \times \{0\}$ to radius $10^{-3000}$.
+
+By reflection symmetry $x_4 \mapsto -x_4$, $\partial_4 S_{32}(p_i) = 0$ identically, and $\nabla_{x_1, x_2, x_3} S_{32}(p_i) = 0$ follows from the chain rule since $\partial_u F_{32} = \partial_v F_{32} = F_{32} = 0$. Evaluating the full $4 \times 4$ Hessian $H_{S_{32}}(p_i)$ directly from~\eqref{eq:H4-invariants}--\eqref{eq:S32} on unit representatives $\|p_i\| = 1$ and restricting to the $3$-dimensional tangent space $p_i^\perp \subset \R^4$ yields the strictly non-degenerate spectra (certified in $16{,}384$-bit interval arithmetic and verified to $80$ digits):
+\begin{align*}
+  \operatorname{spec}\bigl(H_{S_{32}}(p_1)|_{p_1^\perp}\bigr) &\approx \{-1.316 \times 10^{-6},\; -4.635 \times 10^{-7},\; +5.325 \times 10^{-7}\}, & \det &\approx +3.249 \times 10^{-19}, \\
+  \operatorname{spec}\bigl(H_{S_{32}}(p_2)|_{p_2^\perp}\bigr) &\approx \{-1.212 \times 10^{-6},\; -5.683 \times 10^{-7},\; +3.135 \times 10^{-7}\}, & \det &\approx +2.159 \times 10^{-19},
+\end{align*}
+both having Sylvester signature $(2,1)$ (two negative, one positive eigenvalue). By Proposition~\ref{prop:equiv}, all $7{,}200$ points of $\mathcal{O}_{p_1} \sqcup \mathcal{O}_{p_2}$ are real conical $A_1$ nodes.
+\end{proof}
+
+\subsection{The three \texorpdfstring{$A_1 \times A_1$ boundary orbits $\mathcal{O}_{z_1}, \mathcal{O}_{z_2}, \mathcal{O}_{z_3}$ ($3 \times 1{,}800$ nodes)}{A1 x A1 boundary orbits (3 x 1,800 nodes)}}
+
+Restricting $S_{32}$ to the $A_1 \times A_1$ coordinate intersection $\{x_3 = x_4 = 0\} \cong \PP^1(\C)$ with affine coordinate $x = (1, y, 0, 0)$, the $H_4$ symmetry $(x_1, x_2) \mapsto (x_2, x_1)$ and sign flips $y \mapsto -y$ imply that every $H_4$-invariant ratio $P_{2k}(1, y, 0, 0) / (1 + y^2)^k$ is a polynomial in the dihedral invariant $z := y^2 / (1 + y^2)^2$ (which maps $y \in [0, \infty]$ two-to-one onto $[0, \frac{1}{4}]$, with $y \leftrightarrow 1/y$ realizing the two arcs of $\partial \Delta_{H_3}$). Direct summation over $V_{60}$ gives the exact rational polynomials $h_k(z) := P_k(1, y, 0, 0)/(1+y^2)^{k/2}$:
+\begin{align*}
+  h_{12}(z) &= -\frac{1\,575}{256} z^3 + \frac{735}{256} z^2 - \frac{105}{256} z + \frac{1\,995}{1\,024}, \\
+  h_{20}(z) &= -\frac{42\,075}{16\,384} z^5 + \frac{4\,675}{2\,048} z^4 - \frac{91\,885}{1\,024} z^3 + \frac{341\,105}{8\,192} z^2 - \frac{97\,325}{16\,384} z + \frac{153\,765}{131\,072}, \\
+  h_{30}(z) &= -\frac{50\,675\,625}{33\,554\,432} z^7 + \frac{55\,963\,737\,375}{268\,435\,456} z^6 - \frac{124\,191\,673\,515}{268\,435\,456} z^5 + \frac{83\,694\,818\,025}{268\,435\,456} z^4 \\
+  &\quad - \frac{76\,348\,524\,525}{268\,435\,456} z^3 + \frac{3\,454\,030\,125}{33\,554\,432} z^2 - \frac{460\,380\,375}{33\,554\,432} z + \frac{274\,016\,955}{268\,435\,456}.
+\end{align*}
+Writing $H_{32}(z) + a_4 := S_{32}(1, y, 0, 0) / (1 + y^2)^{16}$, we obtain a degree-$8$ polynomial in $z$.
+
+\begin{proposition}[Boundary factorization and $A_1 \times A_1$ nodal orbits]
+\label{prop:boundary-orbits}
+At the exact rational parameters~\eqref{eq:exact-coeffs}, the boundary restriction $H_{32}(z) + a_4$ factors over $\Q$ as
+\begin{equation}
+\label{eq:H32-factor}
+\begin{aligned}
+  H_{32}(z) + a_4 &= -\frac{225\,225}{2^{73}}\, (64z - 7)^2\, (4\,096 z^2 - 1\,088 z + 41)^2 \\
+                  &\quad \times (2\,949\,120 z^2 - 864\,256 z + 59\,799),
+\end{aligned}
+\end{equation}
+and its derivative factors identically as $\frac{d}{dz} H_{32}(z) = (5z - 1)(9z - 1)\, Q_5(z)$ with
+\begin{equation}
+\label{eq:Q5-factor}
+  Q_5(z) = -\frac{225\,225}{2^{54}}\, (64z - 7)\, (4\,096 z^2 - 1\,088 z + 41)\, (262\,144 z^2 - 59\,392 z + 2\,809).
+\end{equation}
+The three exact double roots
+\[
+  z_1 = \frac{17 - 5\sqrt{5}}{128} \approx 0.045466, \qquad
+  z_2 = \frac{7}{64} = 0.109375, \qquad
+  z_3 = \frac{17 + 5\sqrt{5}}{128} \approx 0.220159
+\]
+lie strictly inside $(0, \frac{1}{4}) \setminus \{\frac{1}{9}, \frac{1}{5}\}$ ($z_1, z_2 \in E_{02} = (0, \frac{1}{9})$ and $z_3 \in E_{13} = (\frac{1}{5}, \frac{1}{4})$). Each lifts to a real point $q_j = [1 : y_j : 0 : 0] \in \PP^3(\R)$ lying on precisely $2$ of the $60$ $H_4$ mirrors ($e_3^\perp$ and $e_4^\perp$), with projective stabilizer $A_1 \times A_1 \cong D_2$ of order $4$, generating a $PH_4$-orbit $\mathcal{O}_{z_j}$ of exact cardinality $7{,}200 / 4 = 1{,}800$ consisting exclusively of real conical $(2,1)$ $A_1$ nodes.
+\end{proposition}
+
+\begin{proof}
+Equations~\eqref{eq:H32-factor}--\eqref{eq:Q5-factor} are exact rational identities obtained by expanding $h_{30} + a_0 h_{20} h_{12} + a_1 h_{20} + a_2 h_{12}^2 + a_3 h_{12} + a_4$. The discriminant of $4\,096 z^2 - 1\,088 z + 41$ is $1\,088^2 - 4 \cdot 4\,096 \cdot 41 = 512\,000 = 5 \cdot 320^2$, giving $z_{1,3} = (17 \pm 5\sqrt{5})/128$. Because $0 < z_1 < z_2 < \frac{1}{9} < \frac{1}{5} < z_3 < \frac{1}{4}$, the equation $y^2 / (1 + y^2)^2 = z_j$ has real positive solutions $y_j = \sqrt{(1 - 2z_j - \sqrt{1 - 4z_j})/(2z_j)}$ avoiding the vertex values $y \in \{0, \phi^{-2}, \phi^{-1}, 1, \phi, \phi^2\}$. Thus $e_3$ and $e_4$ are the only roots in $V_{60}$ orthogonal to $q_j$, so by Steinberg's theorem $\Stab_{PH_4}(q_j) = \langle s_{e_3}, s_{e_4} \rangle \cong D_2$ has order $4$ and $|\mathcal{O}_{z_j}| = 1{,}800$.
+
+Reflection invariance across $x_3 = 0$ and $x_4 = 0$ forces $\partial_3 S_{32}(q_j) = \partial_4 S_{32}(q_j) = 0$; the double-root condition $H_{32}(z_j) + a_4 = H'_{32}(z_j) = 0$ forces $S_{32}(q_j) = \partial_2 S_{32}(q_j) = 0$; and Euler's identity forces $\partial_1 S_{32}(q_j) = 0$. The $3 \times 3$ tangent-space Hessian $H_{S_{32}}(q_j)|_{q_j^\perp}$ (at $\|q_j\| = 1$) is block-diagonal with respect to the orthogonal mirrors $e_3^\perp, e_4^\perp$ and satisfies (certified in $16{,}384$-bit interval arithmetic):
+\begin{align*}
+  \operatorname{spec}\bigl(H_{S_{32}}(q_1)|_{q_1^\perp}\bigr) &\approx \{-1.633 \times 10^{-6},\; -1.617 \times 10^{-6},\; +1.773 \times 10^{-7}\}, & \det &\approx +4.682 \times 10^{-19}, \\
+  \operatorname{spec}\bigl(H_{S_{32}}(q_2)|_{q_2^\perp}\bigr) &\approx \{-9.809 \times 10^{-6},\; -2.228 \times 10^{-8},\; +6.659 \times 10^{-8}\}, & \det &\approx +1.455 \times 10^{-20}, \\
+  \operatorname{spec}\bigl(H_{S_{32}}(q_3)|_{q_3^\perp}\bigr) &\approx \{-1.609 \times 10^{-6},\; -3.697 \times 10^{-7},\; +9.139 \times 10^{-7}\}, & \det &\approx +5.436 \times 10^{-19}.
+\end{align*}
+All three orbits are therefore non-degenerate real conical $(2,1)$ $A_1$ nodes.
+\end{proof}
+
+\subsection{Orbit disjointness and summary}
+
+\begin{proposition}[Pairwise disjointness and exact node count]
+\label{prop:disjoint}
+The five $PH_4$-orbits $\mathcal{O}_{p_1}$, $\mathcal{O}_{p_2}$, $\mathcal{O}_{z_1}$, $\mathcal{O}_{z_2}$, and $\mathcal{O}_{z_3}$ are pairwise disjoint, supplying $2 \times 3{,}600 + 3 \times 1{,}800 = 12{,}600$ distinct real conical $A_1$ nodes on $X_{32}$.
+\end{proposition}
+
+\begin{proof}
+The rational invariant $P_{12}(x) / I_2(x)^6$ is well-defined on $\PP^3(\R)$ and constant on each $PH_4$-orbit. Exact evaluation over $\Q(\sqrt{5})$ yields five strictly distinct values (Table~\ref{tab:orbits}):
+\[
+  \frac{P_{12}(q_2)}{I_2(q_2)^6} < \frac{P_{12}(q_3)}{I_2(q_3)^6} < \frac{P_{12}(p_1)}{I_2(p_1)^6} < \frac{P_{12}(p_2)}{I_2(p_2)^6} < \frac{P_{12}(q_1)}{I_2(q_1)^6}.
+\]
+(Moreover, $\mathcal{O}_{p_1}, \mathcal{O}_{p_2}$ are also separated from $\mathcal{O}_{z_1}, \mathcal{O}_{z_2}, \mathcal{O}_{z_3}$ by their non-isomorphic stabilizers $\Z_2 \not\cong D_2$.) Hence the five orbits are pairwise disjoint.
+\end{proof}
+
+Table~\ref{tab:orbits} collects all exact invariants, stabilizers, and tangent-space Hessian data across the five orbits, while Figures~\ref{fig:triangle} and~\ref{fig:boundary} visualize the nodal parabola inside $\Delta_{H_3}$, the $30$-fold $H_4$ Coxeter-plane projection of all $12{,}600$ nodes, and the triple tangential zero-hits along the $A_1 \times A_1$ boundary profile $H_{32}(z) + a_4$.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete invariant, stabilizer, and coordinate-free tangent-space Hessian data (at unit norm $\|p\| = 1$) for the five $PH_4$-orbits of real conical $A_1$ nodes on $X_{32}$.}
+\label{tab:orbits}
+\scriptsize
+\renewcommand{\arraystretch}{1.48}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lllcccl@{}}
+\toprule
+Orbit & Exact location / invariant & $P_{12} / I_2^6$ & Mirrors & Size & $\det(H_3|_{p^\perp})$ & Signature \\
+\midrule
+$\mathcal{O}_{p_1}$ & $s = \frac{165}{8192},\; w = -\frac{5625}{262144}$ & $\frac{129\,713\,955}{2^{26}} \approx 1.932889$ & $1/60$ & $3{,}600$ & $+3.249{\times}10^{-19}$ & $(2,1)$ conical \\
+$\mathcal{O}_{p_2}$ & $[-\sqrt{7}:\sqrt{7}:-\sqrt{2}:0]$ & $\frac{8\,310\,268\,995}{2^{32}} \approx 1.934885$ & $1/60$ & $3{,}600$ & $+2.159{\times}10^{-19}$ & $(2,1)$ conical \\
+$\mathcal{O}_{z_1}$ & $z_1 = \frac{17 - 5\sqrt{5}}{128}$ ($E_{02}$) & $\frac{129\,734\,955 + 52\,500\sqrt{5}}{2^{26}} \approx 1.934951$ & $2/60$ & $1{,}800$ & $+4.682{\times}10^{-19}$ & $(2,1)$ conical \\
+$\mathcal{O}_{z_2}$ & $z_2 = \frac{7}{64}$ ($E_{02}$) & $\frac{129\,498\,495}{2^{26}} \approx 1.929678$ & $2/60$ & $1{,}800$ & $+1.455{\times}10^{-20}$ & $(2,1)$ conical \\
+$\mathcal{O}_{z_3}$ & $z_3 = \frac{17 + 5\sqrt{5}}{128}$ ($E_{13}$) & $\frac{129\,734\,955 - 52\,500\sqrt{5}}{2^{26}} \approx 1.931452$ & $2/60$ & $1{,}800$ & $+5.436{\times}10^{-19}$ & $(2,1)$ conical \\
+\midrule
+\textbf{Total} & \textbf{5 orbits over $\Q(\sqrt{5})$} & \textbf{5 distinct values} & --- & \textbf{12,600} & \textbf{All $> 0$} & \textbf{100\% $(2,1)$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_h3_triangle_orbits.pdf}
+\caption{(a)~The real $H_3$ fundamental chamber $\Delta_{H_3} = \{D_{H_3}(s, w) \ge 0\}$ in shifted-sheared coordinates $(s, w)$ showing the internal $H_2$ ($s = 0$) and $A_2$ ($w = 0$) Weyl-chamber edges, the exact nodal parabola $w(s) = -\frac{64}{3} s^2 - \frac{5}{16} s - \frac{6825}{2^{20}}$, the two interior $3{,}600$-node orbits $p_1, p_2$ (teal stars), the three $A_1 \times A_1$ boundary $1{,}800$-node orbits $z_1, z_2, z_3$ (amber diamonds, each appearing twice on $\partial\Delta_{H_3}$ under $y \leftrightarrow 1/y$), and the two excluded non-nodal $F_4$ critical points $p_3, p_4$ (open crimson circles). (b)~Orthogonal projection of all $12{,}600$ real conical nodes of $X_{32}$ (both antipodal lifts $\pm p \in S^3$) onto the canonical $H_4$ Coxeter plane of order $h = 30$, framed by the Petrie $30$-gon of $V_{60}$.}
+\label{fig:triangle}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_boundary_profile.pdf}
+\caption{(a)~Exact $A_1 \times A_1$ boundary profile $10^9 \cdot (H_{32}(z) + a_4)$ across $z \in [0, \frac{1}{4}]$, displaying the three exact tangential double roots $z_1 = \frac{17-5\sqrt{5}}{128}$, $z_2 = \frac{7}{64}$, and $z_3 = \frac{17+5\sqrt{5}}{128}$ (each generating $1{,}800$ real conical nodes), the two strictly separated non-nodal $Q_5$ extrema ($H = -4.84\times 10^{-10}$ and $+5.96\times 10^{-10}$), and all four strictly negative vertices $W_0, W_1, W_2, W_3$. (b)~Micro-scale zoom separating the exact rational node $z_2 = \frac{7}{64}$ from the neighboring $A_2 \times A_1$ vertex $W_2 = \frac{1}{9}$ by $\Delta z = \frac{1}{576}$, certifying $H(W_2) = -4.5418 \times 10^{-14} < 0$ with zero vertex coalescence.}
+\label{fig:boundary}
+\end{figure}
+
+\section{Global Completeness in \texorpdfstring{$\PP^3(\C)$}{P3(C)} and Absolute Irreducibility}
+\label{sec:completeness}
+
+To establish $\mu_{\R}(32) \ge 12{,}600$ rigorously, we must prove that $X_{32}$ carries \emph{no} collateral singularities anywhere in $\PP^3(\C)$---neither non-real complex singularities, nor hidden mirror-edge or vertex singularities, nor one-dimensional singular components.
+
+\begin{theorem}[Global completeness in $\PP^3(\C)$]
+\label{thm:completeness}
+For every $x = [x_1 : x_2 : x_3 : x_4] \in \PP^3(\C)$, one has $S_{32}(x) = 0$ and $\nabla S_{32}(x) = 0$ if and only if $x \in \mathcal{O}_{p_1} \sqcup \mathcal{O}_{p_2} \sqcup \mathcal{O}_{z_1} \sqcup \mathcal{O}_{z_2} \sqcup \mathcal{O}_{z_3}$. Consequently, $|\Sing(X_{32})| = 12{,}600$ in $\PP^3(\C)$, and every singular point of $X_{32}$ is a real conical ordinary double point.
+\end{theorem}
+
+\begin{proof}
+The reverse implication ($\Leftarrow$) is proved by Propositions~\ref{prop:equiv}, \ref{prop:interior-orbits}, and~\ref{prop:boundary-orbits}. For the forward implication ($\Rightarrow$), let $x \in \C^4 \setminus \{0\}$ satisfy $S_{32}(x) = 0$ and $\nabla S_{32}(x) = 0$.
+
+\medskip
+\noindent\textbf{Step 1 ($H_4$ off-mirror exclusion via Steinberg--Chevalley).}
+Suppose $x$ does not lie on any of the $60$ $H_4$ reflection mirrors, i.e., $\prod_{v \in V_{60}} (v \cdot x) \neq 0$. By~\eqref{eq:H4-jac}, the four gradients $\nabla I_2(x)$, $\nabla P_{12}(x)$, $\nabla P_{20}(x)$, and $\nabla P_{30}(x)$ are linearly independent in $\C^4$, so $\nabla S_{32}(x) = 0$ forces all four partial derivatives of~\eqref{eq:S32-gen} with respect to the fundamental invariants to vanish simultaneously:
+\begin{align*}
+  \partial_{P_{30}} S_{32} &= c_{30}\, I_2 = 0 &&\implies I_2(x) = 0 && (c_{30} = 1 \neq 0), \\
+  \partial_{P_{20}} S_{32} &= a_0\, P_{12} + a_1 I_2^6 = 0 &&\implies P_{12}(x) = 0 && (a_0 = -\tfrac{26}{85} \neq 0), \\
+  \partial_{P_{12}} S_{32} &= a_0\, P_{20} + 2 a_2 P_{12} I_2^4 + a_3 I_2^{10} = 0 &&\implies P_{20}(x) = 0 && (a_0 \neq 0), \\
+  \partial_{I_2} S_{32} &= c_{30}\, P_{30} + I_2 \cdot (\cdots) = 0 &&\implies P_{30}(x) = 0 && (c_{30} \neq 0).
+\end{align*}
+Because $I_2, P_{12}, P_{20}, P_{30}$ generate $\C[x_1, x_2, x_3, x_4]^{H_4}$ and $\C[x_1, x_2, x_3, x_4]$ is integral over the invariant ring of the finite group $H_4$, the unique common zero of all four fundamental invariants in $\C^4$ is the origin $0$, contradicting $x \neq 0$. Thus every singular point of $X_{32}$ in $\PP^3(\C)$ lies on at least one mirror hyperplane $H_v$ ($v \in V_{60}$). By $H_4$-transitivity on the $60$ mirrors, we may assume $x = (x_1, x_2, x_3, 0) \in H_{e_4}$.
+
+\medskip
+\noindent\textbf{Step 2 (Elimination of the isotropic conic $\{x_4 = 0, J_2 = 0\}$).}
+Suppose $x = (x_1, x_2, x_3, 0) \neq 0$ satisfies $J_2(x) = x_1^2 + x_2^2 + x_3^2 = 0$.
+\begin{itemize}
+  \item \emph{Off the $15$ $H_3$ mirrors:} Here $\det \frac{\partial(J_2, J_6, J_{10})}{\partial(x_1, x_2, x_3)}(x) \neq 0$, so $\nabla S_{32}(x) = 0$ forces $S_{32} = \partial_{J_2} S_{32} = \partial_{J_6} S_{32} = \partial_{J_{10}} S_{32} = 0$ on $\{x_4 = 0, J_2 = 0\}$. Substituting $J_2 = 0$ into~\eqref{eq:P12-res}--\eqref{eq:P30-res} and~\eqref{eq:S32-gen} gives
+  \[
+    S_{32}|_{x_4=0,\, J_2=0} = \frac{7}{5} \cdot \frac{187}{500}\, a_0\, J_6^2 J_{10}^2 = \frac{1\,309}{2\,500}\, a_0\, J_6^2 J_{10}^2 = 0,
+  \]
+  forcing either $J_6 = 0$ or $J_{10} = 0$ (since $a_0 \neq 0$). Evaluating $\partial_{J_2} S_{32}$ at $J_2 = 0$ via~\eqref{eq:P12-res}--\eqref{eq:P30-res} yields
+  \begin{align*}
+    \left.\frac{\partial S_{32}}{\partial J_2}\right|_{J_2 = J_6 = 0} &= \frac{231}{40\,000}\, J_{10}^3\, (68 a_0 + 13 c_{30}), \\
+    \left.\frac{\partial S_{32}}{\partial J_2}\right|_{J_2 = J_{10} = 0} &= \frac{77}{90\,000}\, J_6^5\, (340 a_0 + 39 c_{30}).
+  \end{align*}
+  At $c_{30} = 1$, $a_0 = -\frac{26}{85}$, the non-resonance factors are strictly nonzero:
+  \[
+    68 a_0 + 13 c_{30} = -\frac{39}{5} \neq 0, \qquad
+    340 a_0 + 39 c_{30} = -65 \neq 0.
+  \]
+  Hence $J_2 = J_6 = J_{10} = 0$, forcing $x = 0$, a contradiction.
+  \item \emph{On an $H_3$ mirror inside $\{x_4 = 0, J_2 = 0\}$:} By $H_3$-transitivity on its $15$ mirrors, $x$ is $H_3$-conjugate to $(1, \pm i, 0, 0)$. Direct exact evaluation yields
+  \[
+    S_{32}(1, \pm i, 0, 0) = \frac{66\,268\,125}{4\,194\,304}\, a_0 = -\frac{10\,135\,125}{2\,097\,152} \neq 0,
+  \]
+  so $[1 : \pm i : 0 : 0] \notin X_{32}$.
+\end{itemize}
+Therefore $\Sing(X_{32}) \cap \{I_2 = 0\} = \emptyset$ across all of $\PP^3(\C)$.
+
+\medskip
+\noindent\textbf{Step 3 (All $9$ complex critical points off the $H_3$ mirrors on $\{x_4 = 0, J_2 \neq 0\}$).}
+Now assume $x = (x_1, x_2, x_3, 0)$ satisfies $J_2(x) \neq 0$ and $\prod_{r \in R_{15}} (r \cdot x) \neq 0$. Then $(s, w)$ defined by~\eqref{eq:sw-coords} satisfies the system $F_{32}(s, w) = \partial_s F_{32}(s, w) = \partial_w F_{32}(s, w) = 0$ in $\C^2$. By Proposition~\ref{prop:parabola}, the exact resultant $\Res_w(\partial_s F_{32}, \partial_w F_{32}) \in \Q[s]$ has degree $9$ and factors completely over $\Q$ as
+\begin{align*}
+  \Res_w(\partial_s F_{32}, \partial_w F_{32}) &\propto s^2\, (8\,192 s - 165)\, (65\,536 s + 1\,155) \\
+  &\quad \times (268\,435\,456 s^2 + 696\,320 s - 98\,175) \\
+  &\quad \times (2\,199\,023\,255\,552 s^3 + 381\,111\,238\,656 s^2 + 24\,737\,218\,560 s + 544\,173\,525),
+\end{align*}
+where every factor corresponds uniquely to isolated critical points of $\nabla_{s,w} F_{32} = 0$ in $\C^2$ (totalling exactly $4 + 3 + 2 = 9$ isolated complex solutions, independently verified by certified complex bivariate system solving):
+\begin{enumerate}
+  \item \emph{Four $F_4$ (face-interior) roots:} The linear factors $8\,192 s - 165$ and $65\,536 s + 1\,155$ give the exact nodal orbits $\mathcal{O}_{p_1}$ and $\mathcal{O}_{p_2}$ of Proposition~\ref{prop:interior-orbits}. The quadratic cofactor $268\,435\,456 s^2 + 696\,320 s - 98\,175 = 0$ has two real roots $s_3 \approx -0.020465$ and $s_4 \approx +0.017871$, whose exact evaluations along~\eqref{eq:nodal-parabola} are strictly nonzero: $F_{32}(p_3) \approx -2.3058 \times 10^{-10} \neq 0$ and $F_{32}(p_4) \approx +1.1734 \times 10^{-10} \neq 0$.
+  \item \emph{Three $A_2$-line roots ($w = 0$):} Setting $w = 0$ gives the irreducible cubic
+  \[
+    F_{A_2}(s) = 2\,199\,023\,255\,552 s^3 + 381\,111\,238\,656 s^2 + 24\,737\,218\,560 s + 544\,173\,525 = 0,
+  \]
+  which has one real root ($s \approx -0.045631$, $F_{32} \approx -1.3977 \times 10^{-9}$) and one complex-conjugate pair ($s \approx -0.063839 \pm 0.036710 i$, $|F_{32}| \approx 1.1409 \times 10^{-8}$). None vanishes on $X_{32}$ (also confirmed algebraically by $\gcd(F_{A_2}(s), F_{32}(s, 0)) = 1$ in $\Q[s]$).
+  \item \emph{Two $H_2$-line roots ($s = 0$):} Setting $s = 0$ gives the irreducible quadratic
+  \[
+    F_{H_2}(w) = 13\,194\,139\,533\,312 w^2 + 366\,477\,312\,000 w + 2\,519\,321\,875 = 0,
+  \]
+  which has two real roots ($w \approx -0.015277$ and $-0.012498$) with $F_{32} \approx -6.6622 \times 10^{-10}$ and $-1.8283 \times 10^{-10}$, both strictly nonzero ($\gcd(F_{H_2}(w), F_{32}(0, w)) = 1$).
+\end{enumerate}
+Hence every singular point of $X_{32}$ on $\{x_4 = 0, J_2 \neq 0\}$ lying off the $15$ $H_3$ mirrors belongs to $\mathcal{O}_{p_1} \sqcup \mathcal{O}_{p_2}$.
+
+\medskip
+\noindent\textbf{Step 4 (On the $15$ $H_3$ mirrors: $\{x_3 = x_4 = 0\}$ and vertices $W_0, \dots, W_3$).}
+Finally, suppose $x = (x_1, x_2, x_3, 0)$ lies on one of the $15$ $H_3$ mirrors and satisfies $J_2(x) \neq 0$. By $H_3$-transitivity on $R_{15}$, $x$ is $H_3$-conjugate to a point on $\{x_3 = x_4 = 0\}$. If $x_1 = 0$, then $x = [0 : 1 : 0 : 0]$ is $H_4$-conjugate to the vertex $W_0 = [1 : 0 : 0 : 0]$ ($z = 0$), where exact evaluation gives $H_{32}(0) + a_4 = -\frac{1\,109\,364\,618\,336\,975}{2^{73}} \approx -1.1746 \times 10^{-7} \neq 0$.
+
+If $x_1 \neq 0$, scale to $x = (1, y, 0, 0)$ with $y \in \C$, $1 + y^2 \neq 0$, and $z = y^2 / (1 + y^2)^2 \in \C$. A necessary condition for $\nabla S_{32}(1, y, 0, 0) = 0$ is that $y$ be a multiple root of $S_{32}(1, y, 0, 0) = (1 + y^2)^{16}(H_{32}(z) + a_4)$. Differentiating with respect to $y$ gives
+\[
+  \frac{dz}{dy} = \frac{2y(1 - y^2)}{(1 + y^2)^3},
+\]
+so any multiple root in $y \in \C$ either satisfies $H_{32}(z) + a_4 = H'_{32}(z) = 0$ (a multiple root of~\eqref{eq:H32-factor} in $z$) or lies at a branch point $y \in \{0, \pm 1\}$ (corresponding to $z \in \{0, \frac{1}{4}\}$, i.e., vertices $W_0$ and $W_3$). By~\eqref{eq:H32-factor}, the quadratic cofactor $C_2(z) = 2\,949\,120 z^2 - 864\,256 z + 59\,799$ has strictly positive discriminant $\Delta(C_2) = 864\,256^2 - 4 \cdot 2\,949\,120 \cdot 59\,799 = 41\,518\,350\,336 > 0$ (two distinct real simple roots $z \approx 0.111275$ and $0.181781$) and is coprime to $(64z - 7)(4\,096 z^2 - 1\,088 z + 41)$. Moreover, all four vertices $W_0, W_1, W_2, W_3$ and both remaining roots of $Q_5(z)$ are strictly non-vanishing on $X_{32}$ (Table~\ref{tab:excluded}). Consequently, the \emph{only} singular points on $\{x_3 = x_4 = 0\}$ over $\C$ are the roots of $(64z - 7)(4\,096 z^2 - 1\,088 z + 41) = 0$, which belong precisely to $\mathcal{O}_{z_1} \sqcup \mathcal{O}_{z_2} \sqcup \mathcal{O}_{z_3}$.
+
+Combining Steps~1--4 completes the proof of Theorem~\ref{thm:completeness}.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact non-vanishing exclusion certificate for every non-nodal critical point and vertex of $X_{32}$ across all strata in $\PP^3(\C)$.}
+\label{tab:excluded}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.42}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Stratum & Defining factor / locus & Root(s) & Certified value of $F_{32}$ (or $|F_{32}|$) \\
+\midrule
+$F_4$ ($p_3, p_4$) & $268\,435\,456 s^2 + 696\,320 s - 98\,175$ & $s \approx -0.020465,\; +0.017871$ & $-2.306{\times}10^{-10},\; +1.173{\times}10^{-10}$ \\
+$A_2$ (real) & $F_{A_2}(s) = 0$, $w = 0$ & $s \approx -0.045631$ & $-1.398{\times}10^{-9}$ \\
+$A_2$ (complex) & $F_{A_2}(s) = 0$, $w = 0$ & $s \approx -0.063839 \pm 0.036710 i$ & $|F_{32}| = 1.141{\times}10^{-8}$ \\
+$H_2$ ($2$ real) & $F_{H_2}(w) = 0$, $s = 0$ & $w \approx -0.015277,\; -0.012498$ & $-6.662{\times}10^{-10},\; -1.828{\times}10^{-10}$ \\
+$Q_5$ ($z_a, z_b$) & $262\,144 z^2 - 59\,392 z + 2\,809$ & $z \approx 0.067269,\; 0.159294$ & $-4.845{\times}10^{-10},\; +5.957{\times}10^{-10}$ \\
+Vertex $W_0$ ($60$) & $z = 0$ & $z = 0$ & $-\frac{1\,109\,364\,618\,336\,975}{2^{73}} \approx -1.175{\times}10^{-7}$ \\
+Vertex $W_1$ ($360$) & $z = \frac{1}{5}$ & $z = 0.2$ & $-\frac{18\,938\,054\,283\,215\,067}{5^8 \cdot 2^{71}} \approx -6.416{\times}10^{-10}$ \\
+Vertex $W_2$ ($600$) & $z = \frac{1}{9}$ & $z = 0.\overline{1}$ & $-\frac{227\,967\,974\,609\,375}{3^{16} \cdot 2^{70}} \approx -4.542{\times}10^{-14}$ \\
+Vertex $W_3$ ($300$) & $z = \frac{1}{4}$ & $z = 0.25$ & $-\frac{319\,883\,548\,359\,375}{2^{73}} \approx -3.387{\times}10^{-8}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}[Reducedness and absolute irreducibility]
+\label{cor:irred}
+The projective surface $X_{32} = \{S_{32} = 0\} \subset \PP^3(\C)$ is reduced and absolutely irreducible over $\C$.
+\end{corollary}
+
+\begin{proof}
+Suppose $S_{32} = A \cdot B$ for non-constant homogeneous polynomials $A, B \in \C[x_1, x_2, x_3, x_4]$. If $\gcd(A, B) \neq 1$, then $\{A = 0\}$ contributes a $2$-dimensional component to $\Sing(X_{32})$; if $\gcd(A, B) = 1$, then by B\'ezout's theorem in $\PP^3(\C)$ the complete intersection $\{A = B = 0\} \subset \Sing(X_{32})$ is a projective curve of dimension $1$ and degree $\deg A \cdot \deg B \ge 1$. Either case contradicts Theorem~\ref{thm:completeness}, which establishes $\dim \Sing(X_{32}) = 0$. (As an independent check, exact bivariate factorization confirms that $F_{32}(u, v) \in \Q[u, v]$ is a single irreducible factor of multiplicity $1$ with $\deg_u = 5, \deg_v = 3$.)
+\end{proof}
+
+\section{Structural Rigidity at Degrees \texorpdfstring{$d = 24$, $30$, and $32$}{d = 24, 30, and 32}}
+\label{sec:rigidity}
+
+Why does the $H_4$-symmetric family surpass Chmutov's lower bound at degrees $d = 12$ ($600 > 576$), $d = 20$ ($3{,}000 > 2{,}926$), and $d = 32$ ($12{,}600 > 12{,}586$), yet fail at the intermediate degrees $d = 24$ and $d = 30$? And why can degree $32$ not achieve $3 \times 3{,}600 + 1{,}800 = 12{,}600$ (or $13{,}320$) with three face-interior orbits? We now prove the exact algebraic rigidity theorems governing these three degrees.
+
+\subsection{The degree-\texorpdfstring{$24$}{24} obstruction (\texorpdfstring{$\le 4{,}800$ vs.\ Chmutov $5{,}160$}{<= 4,800 vs. Chmutov 5,160})}
+At degree $d = 24$, the $H_4$-invariant space is $4$-dimensional, spanned by $\{P_{12}^2,\, P_{20} I_2^2,\, P_{12} I_2^6,\, I_2^{12}\}$. On $\{x_4 = 0\}$, $F_{24}(u, v)$ is quadratic in $v$ and quartic in $u$; computing $\Res_v(\partial_u F_{24}, \partial_v F_{24})$ identically reveals that the face-interior factor has degree $0$---there are \emph{zero} generic face-interior critical points ($k_{3600} = 0$). All singular orbits must therefore reside on edges or vertices of $\Delta_{H_4}$, where the boundary polynomial $H_{24}(z)$ admits at most two $1{,}800$-node double roots inside $(0, \frac{1}{4}) \setminus \{\frac{1}{9}, \frac{1}{5}\}$, capping isolated nodal $H_4$ surfaces at degree $24$ by at most $4{,}800$ nodes---strictly below Chmutov's $5{,}160$ (Miyaoka: $5{,}642$).
+
+\subsection{Four-layer algebraic obstruction at degree \texorpdfstring{$d = 30$ ($\max = 9{,}060$ vs.\ Chmutov $10{,}305$)}{d = 30 (max = 9,060 vs. Chmutov 10,305)}}
+At the fundamental invariant degree $d = 30$, the $H_4$-invariant space is $5$-dimensional. Any surface with isolated singularities must have nonzero coefficient of $P_{30}$ (otherwise $I_2^3 \mid S_{30}$), so we normalize to
+\begin{equation}
+\label{eq:S30}
+  S_{30}(x) = P_{30}(x) + a\, P_{20}(x) I_2(x)^5 + b\, P_{12}(x)^2 I_2(x)^3 + c\, P_{12}(x) I_2(x)^9 + e\, I_2(x)^{15} = 0.
+\end{equation}
+Since $\partial S_{30}/\partial P_{30} = 1 \neq 0$, Steinberg--Chevalley~\eqref{eq:H4-jac} again localizes $\Sing(X_{30})$ onto $\{x_4 = 0\}$, and $S_{30}|_{x_4=0, J_2=0} = \frac{1\,001}{30\,000} J_6^5 + \frac{3\,003}{40\,000} J_{10}^3$ eliminates $\{J_2 = 0\}$ completely. Setting $F_{30}(u, v) = G_{30}(u, v; a, b, c) + e$ on $\{x_4 = 0, J_2 \neq 0\}$ exposes a four-layer obstruction:
+
+\begin{theorem}[Degree-$30$ $H_4$ structural obstruction]
+\label{thm:d30-obstruction}
+For every degree-$30$ $H_4$-invariant surface~\eqref{eq:S30} over $\C$:
+\begin{enumerate}
+  \item \emph{(Collinearity).} The resultant $\Res_v(\partial_u G_{30}, \partial_v G_{30}) \in \Q[a,b,c,u]$ has degree $8$ and factors identically into $(16u - 35)^2$ ($2$ $H_2$ points), a cubic on the $A_2$ line ($3$ $A_2$ points), and a cubic $F_3(u; a, b, c)$ encoding the $3$ face-interior critical points. Eliminating $c$ via $F_3(u) = 0$ collapses all $3$ face-interior critical points onto the exact straight line
+  \[
+    v_{\mathrm{int}}(u; a) = \frac{9}{4} u - \frac{2\,720}{819} a - \frac{179\,785}{512} =: \frac{9}{4} u + \beta(a).
+  \]
+  \item \emph{(B\'ezout cap $k_{3600} \le 2$).} Along the line $L_a = \{v = \frac{9}{4} u + \beta(a)\}$, the univariate restriction $F_{30}(u, \frac{9}{4} u + \beta(a))$ has exact degree $5$ with constant nonzero leading coefficient $\frac{1\,001}{30\,000} u^5$. A degree-$5$ univariate polynomial cannot have $3$ distinct double roots (which requires degree $\ge 6$); therefore $k_{3600} \le 2$ over $\C$.
+  \item \emph{(Golden-ratio rigidity).} Expressing $b, c$ rationally from $F_3(u_1) = F_3(u_2) = 0$, the equal-level condition $G_{30}(u_1, v_1) = G_{30}(u_2, v_2)$ is identically independent of $a$ and factors over $\Q$ as
+  \[
+    (u_1 - u_2)^3 (8 u_1 + 8 u_2 - 35)\, (s_1^2 + 3 s_1 s_2 + s_2^2) = 0, \qquad s_i := 16 u_i - 35.
+  \]
+  Hence every non-degenerate $k_{3600} = 2$ surface splits into two two-dimensional golden-ratio branches: $s_1 = -\phi^2 s_2$ (Branch~A) and $s_1 = -\phi^{-2} s_2$ (Branch~B).
+  \item \emph{(Boundary-collision Morse barrier and exact maximum $9{,}060$).} Since $k_{3600} \le 2$, the sole orbit combination exceeding Chmutov's $10{,}305$ is $2 \times 3{,}600 + 2 \times 1{,}800 = 10{,}800$. On both golden-ratio branches, high-precision global analysis ($50$--$80$ digits) of the four boundary critical roots $Q_4(z)$ across the feasible domain $\{D_{H_3}(p_1) > 0, D_{H_3}(p_2) > 0\}$ shows that attempting to vanish a second $A_1 \times A_1$ critical value drives $p_1$ onto $\partial \Delta_{H_3}$ ($D_{H_3}(p_1) = 0$), where the boundary value bounces tangentially off zero from below without crossing (blocking $10{,}800$ over both $\R$ and $\C$). The maximum isolated real $A_1$ surface in the $H_4$ degree-$30$ family occurs on Branch~A with $2 \times 3{,}600 + 1{,}800 + 60 = 9{,}060$ real $A_1$ nodes ($p_1, p_2, E_{13}, W_0$; $80.80\%$ of Miyaoka's $11{,}213$, falling $1{,}245$ nodes short of Chmutov's $10{,}305$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exact rigidity \texorpdfstring{$k_{3600} \le 2$ over $\C$ at degree $d = 32$}{k\_3600 <= 2 over C at degree d = 32}}
+At degree $d = 32$, the cross-term $a_0 P_{20} P_{12}$ raises the critical curve from the line $L_a$ to the parabola~\eqref{eq:nodal-parabola} and increases the number of face-interior critical points from $3$ to $4$, so B\'ezout's degree-$5$ barrier no longer blocks $k_{3600} = 3$. Surprisingly, a deeper exact algebraic obstruction still forces $k_{3600} \le 2$ over all of $\C$:
+
+\begin{theorem}[Degree-$32$ $H_4$ algebraic rigidity over $\C$]
+\label{thm:d32-rigidity}
+Every $H_4$-invariant degree-$32$ projective surface~\eqref{eq:S32-gen} with isolated singularities over $\C$ admits at most $k_{3600} \le 2$ distinct $3{,}600$-point face-interior singular orbits.
+\end{theorem}
+
+\begin{proof}
+We examine all four parameter regimes of~\eqref{eq:S32-gen} in terms of $c_{30}, a_0$, and $k = 136 + 39 c_{30}/a_0$:
+
+\smallskip
+\noindent\emph{Case 1 ($a_0 = 0$).} Setting $a_0 = 0$ removes the $P_{20} P_{12}$ term, so $S_{32} = I_2 \cdot \widetilde{S}_{30}$ is reducible (singular along the degree-$60$ intersection curve $\{I_2 = \widetilde{S}_{30} = 0\}$).
+
+\smallskip
+\noindent\emph{Case 2 ($c_{30} = 0$, i.e., $k = 136$).} Then
+\[
+  S_{32} = (a_0 P_{12} + a_1 I_2^6) P_{20} + I_2^4 (a_2 P_{12}^2 + a_3 P_{12} I_2^6 + a_4 I_2^{12})
+\]
+is linear in $P_{20}$. The one-dimensional complete intersection $\{a_0 P_{12} + a_1 I_2^6 = 0,\; a_0^2 P_{20} + (a_0 a_3 - 2 a_1 a_2) I_2^{10} = 0\}$ of degree $12 \cdot 20 = 240$ lies in $\Sing(X_{32})$ whenever $a_4$ cancels the remaining $I_2^{16}$ constant (and otherwise $\partial_{P_{20}} S_{32} = a_0 P_{12} + a_1 I_2^6$ still forces a non-isolated locus when $k_{3600} \ge 3$). Specifically, any smooth-away-from-nodes surface must have $c_{30} \neq 0$.
+
+\smallskip
+\noindent\emph{Case 3 ($k = 0$, i.e., $a_0 = -\frac{39}{136} c_{30}$).} Substituting $k = 0$ into~\eqref{eq:F4-gen} gives $e_1 = 0$, and the quartic $F_4(s)$ collapses identically to a perfect square $F_4(s) = (s^2 - \alpha)^2$, which has at most $2$ distinct complex roots.
+
+\smallskip
+\noindent\emph{Case 4 (Generic regime: $c_{30} \neq 0$, $a_0 \neq 0$, $k \neq 0$).}
+Rescale $t := s / e_1$ (valid since $e_1 = -\frac{5}{40\,247\,296} k^3 \neq 0$), so that~\eqref{eq:F4-gen} becomes the dimensionless quartic
+\[
+  F_4(t) = t^4 - t^3 + X t^2 + Y = 0, \qquad X := \frac{e_2}{e_1^2}, \qquad Y := \frac{e_4}{e_1^4}.
+\]
+Substituting the exact parabola $w(s)$ of~\eqref{eq:nodal-parabola} into $G_{32}(s, w(s))$ and reducing modulo $F_4(s) = 0$ produces a cubic polynomial $P_3(t)$ whose non-constant part is \emph{identically independent of $a_2$ (equivalently $\beta$)}. Up to a nonzero scalar multiple of $(k - 136)(7X - 2)$, we obtain the exact universal cubic
+\begin{equation}
+\label{eq:P3-cubic}
+  \frac{P_3(t) - P_3(0)}{C_3} = t^3 + q_2(X, Y)\, t^2 + q_1(X, Y)\, t, \qquad
+  q_2 = -\frac{5 X^2 - 2 X - 20 Y}{7X - 2}, \qquad q_1 = \frac{2Y}{7X - 2}.
+\end{equation}
+Suppose three distinct roots $t_1, t_2, t_3$ of $F_4(t) = 0$ share the same critical level $P_3(t_1) = P_3(t_2) = P_3(t_3) = L$. If $C_3 = 0$, then $7X - 2 = 0$; checking the unnormalized cubic shows $P_3$ reduces to a quadratic only if $Y = 0$ (forcing $t = 0$ to be a double root of $F_4$) or becomes linear at $(X, Y) = (\frac{2}{7}, -\frac{2}{245})$, which cannot take the same value at $3$ distinct points.
+
+Hence $C_3 \neq 0$, and $t_1, t_2, t_3$ are the three roots of $t^3 + q_2 t^2 + q_1 t + q_0 = 0$. Dividing $F_4(t) = t^4 - t^3 + X t^2 + Y$ by $(t - t_4)$ gives $t_4 = q_2 + 1$ (from the $t^3$ term) and forces the $t^2$ and $t^1$ coefficients of $(t - t_4)(t^3 + q_2 t^2 + q_1 t + q_0)$ to match $X$ and $0$ (giving $q_0 = t_4 q_1$), yielding the exact two-equation algebraic system in $(X, Y)$:
+\[
+  \mathrm{EQ}_1(X, Y) := X - (q_1 - t_4 q_2) = 0, \qquad
+  \mathrm{EQ}_2(X, Y) := Y + t_4^2 q_1 = 0.
+\]
+Notice $Y = 0$ forces $F_4(t) = t^2(t^2 - t + X)$ (double root at $t = 0$, violating $3$ distinct nonzero roots). Clearing denominators and factoring out $Y$ from $\mathrm{EQ}_2$, the exact symbolic resultant with respect to $Y$ is
+\begin{equation}
+\label{eq:rigidity-res}
+  \Res_Y(\mathrm{EQ}_1,\, \mathrm{EQ}_2 / Y) = 3\,200\, X\, (7X - 2)^2\, (25X - 6)\, (32X - 9)\, (81X - 22).
+\end{equation}
+Checking every single complex root of~\eqref{eq:rigidity-res} explicitly yields:
+\begin{itemize}
+  \item $X = 0 \implies Y = 0 \implies F_4(t) = t^3(t - 1)$ ($\disc F_4 = 0$, at most $2$ distinct roots);
+  \item $X = \frac{2}{7} \implies 7X - 2 = 0$ (spurious denominator zero);
+  \item $X = \frac{6}{25} \implies Y = 0 \implies F_4(t) = \frac{1}{25} t^2 (5t - 3)(5t - 2)$ ($\disc F_4 = 0$, root $t = 0$ lies on $H_2$);
+  \item $X = \frac{9}{32} \implies Y = -\frac{27}{4\,096} \implies F_4(t) = \frac{1}{4\,096}(8t - 3)^3(8t + 1)$ ($\disc F_4 = 0$, only $2$ distinct roots);
+  \item $X = \frac{22}{81} \implies Y = -\frac{32}{6\,561} \implies F_4(t) = \frac{1}{6\,561}(9t - 4)^2(9t - 2)(9t + 1)$ ($\disc F_4 = 0$, the equal-level cubic has a double root at $t = \frac{4}{9}$).
+\end{itemize}
+Every solution over $\C$ forces a root collision ($\disc F_4 = 0$) or degeneracy. Therefore no $H_4$-invariant degree-$32$ surface with isolated singularities can have $k_{3600} \ge 3$ over $\C$.
+\end{proof}
+
+\begin{remark}[Uniqueness of the $12{,}600$-node architecture]
+Because Theorem~\ref{thm:d32-rigidity} enforces $k_{3600} \le 2$ and Proposition~\ref{prop:boundary-orbits} shows that $H_{32}(z) + a_4$ has degree $8$ (hence at most $3$ interior double roots on $(0, \frac{1}{4})$ when the cofactor is non-constant), the orbit sum $2 \times 3{,}600 + 3 \times 1{,}800 = 12{,}600$ is the unique maximal combination of face-interior and $A_1 \times A_1$ edge orbits in the $H_4$ degree-$32$ family.
+\end{remark}
+
+\section{Multi-Stack Machine Verification}
+\label{sec:verification}
+
+High-degree nodal surface constructions with rational parameters of large bit-length require end-to-end mechanical verification to eliminate transcription errors, floating-point cancellation artifacts, or missed complex singularities. Following the verification methodology established in~\cite{Besevic2026,Besevic2026b}, we independently certify Theorem~\ref{thm:main} across three distinct computational stacks archived in the public repository \url{https://github.com/ivan-fr/dotriacontic-12600-nodes} and summarized in Figure~\ref{fig:pipeline}:
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_verification_pipeline.pdf}
+\caption{Two-pillar architecture of the global completeness proof (left) and the three independent verification stacks (right): pure-kernel Lean~4.36.0/Mathlib formalization, standalone exact symbolic verification over $\Q(\sqrt{5})$, and independent $16{,}384$-bit directed-rounding interval certification.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Pure-kernel Lean~4.36.0 + Mathlib formalization}
+The flagship theorem \texttt{dotriacontic\_\allowbreak exact\_\allowbreak 12600\_\allowbreak A1\_\allowbreak nodes} in the companion Lean~4.36.0/Mathlib~\cite{deMouraUllrich2021} library formalizes Theorem~\ref{thm:main} without gaps:
+\begin{itemize}
+  \item exact arithmetic over $\Q(\sqrt{5})$ (and $\Q(\sqrt{5}, \sqrt{7}, \sqrt{2})$ for $p_2$), closure of the $120$-element binary icosahedral group $2I$ under quaternion multiplication, and $H_4$-invariance of $S_{32}$ and its analytic derivatives via Mathlib's \texttt{HasDerivAt};
+  \item certification of all five singular orbits $\mathcal{O}_{p_1}, \mathcal{O}_{p_2}, \mathcal{O}_{z_1}, \mathcal{O}_{z_2}, \mathcal{O}_{z_3}$, their exact orbit cardinalities ($3{,}600, 3{,}600, 1{,}800, 1{,}800, 1{,}800$), pairwise disjointness via $P_{12}/I_2^6$, and real conical $(2,1)$ $3\times 3$ Hessians;
+  \item global completeness across all of $\PP^3(\C)$ via the Steinberg--Chevalley $H_4$ Jacobian mirror reduction, $\{I_2 = 0\}$ non-resonance, exact $H_3$ restriction identities~\eqref{eq:P12-res}--\eqref{eq:P30-res}, resultant exclusion of all $7$ non-nodal critical points, and boundary factorization~\eqref{eq:H32-factor}.
+\end{itemize}
+An automated axiom audit confirms that the exported theorems depend strictly on Lean's three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{sorryAx}, zero \texttt{native\_decide}, and zero custom axioms.
+
+\subsection{Standalone exact symbolic verifier (\texorpdfstring{\texttt{verify\_12600.py}}{verify\_12600.py})}
+A self-contained Python/SymPy script \texttt{verify\_\allowbreak 12600.py} independently verifies every algebraic identity in Sections~\ref{sec:H4}--\ref{sec:rigidity} in exact arithmetic over $\Q(\sqrt{5})$: construction of $V_{60}$, exact $H_3$ restriction polynomials~\eqref{eq:P12-res}--\eqref{eq:P30-res} and $D_{H_3}(s, w)$~\eqref{eq:DH3-sw}, exact vanishing of $F_{32}, \partial_s F_{32}, \partial_w F_{32}$ at $p_1, p_2$, exact verification of $p_2 = [-\sqrt{7} : \sqrt{7} : -\sqrt{2} : 0]$, exact factorizations~\eqref{eq:H32-factor}--\eqref{eq:Q5-factor}, irreducibility of $F_{32}(u, v)$ in $\Q[u, v]$, exact non-vanishing of all four vertices and all non-nodal critical factors in Table~\ref{tab:excluded}, and the rigidity resultant~\eqref{eq:rigidity-res}.
+
+\subsection{Independent \texorpdfstring{$16{,}384$}{16,384}-bit directed-rounding interval audit}
+As a third, completely independent numerical-analytic check (executed offline in $0.56\,\mathrm{s}$ with \texttt{0 Unknown} verdicts across every assertion), a directed-rounding $16{,}384$-bit interval arithmetic audit performs:
+\begin{enumerate}
+  \item certified $3$D interval Krawczyk contraction lifting $p_1$ and $p_2$ onto the unit sphere $S^2 \times \{0\} \subset \R^4$ with certified enclosure radius $10^{-3000}$;
+  \item direct interval evaluation of $S_{32}$, $\nabla S_{32}$, and the $4 \times 4$ Hessian over all $60$ roots $V_{60}$ at all five orbit representatives, certifying exact mirror counts ($1/60$ for $p_1, p_2$; $2/60$ for $z_1, z_2, z_3$) and $3 \times 3$ Sylvester $L D L^\top$ signature $(2,1)$ with strictly positive determinant on all five orbits;
+  \item certified complex bivariate root enclosure of all $9$ isolated critical points of $(\partial_s F_{32}, \partial_w F_{32}) = (0, 0)$ in $\C^2$ together with certified strict non-vanishing of $F_{32}$ at all $7$ non-nodal critical points, both non-nodal $Q_5$ roots, all $4$ vertices $W_0, \dots, W_3$, and the $\{I_2 = 0\}$ non-resonance constants.
+\end{enumerate}
+
+\section{Concluding Remarks}
+\label{sec:concluding}
+
+The $H_4$-symmetric dotriacontic surface $X_{32}$ establishes $12{,}600 \le \mu_{\R}(32) \le \mu(32) \le 13{,}667$, improving Chmutov's $1992$ lower bound ($12{,}586$) by $14$ nodes and attaining $92.193\%$ of Miyaoka's upper bound with strictly rational linear parameters and $100\%$ real conical $(2,1)$ singularities. Together with Sarti's dodecic ($d = 12$, $600$ nodes) and the author's icosic ($d = 20$, $3{,}000$ nodes), degree $d = 32$ is now the third $H_4$-symmetric degree---and the second degree $d > 12$---to surpass Chmutov's folding-polynomial family. Equally illuminating is the companion rigidity landscape: the exact obstructions at $d = 24$ ($\le 4{,}800$), $d = 30$ ($\le 9{,}060$ via collinearity and golden-ratio rigidity), and $d = 32$ ($k_{3600} \le 2$ via the universal harmonic law and resultant~\eqref{eq:rigidity-res}) reveal precise invariant-theoretic mechanisms governing when reflection-group surfaces can compete with Chmutov's $\frac{5}{12} d^3$ asymptotics.
+
+Three natural open directions follow directly from this work:
+\begin{enumerate}
+  \item \emph{The remaining degree-$32$ corridor ($12{,}600$ to $13{,}667$).} Inside the six-dimensional $H_4$-invariant linear system, $X_{32}$ is rigid (codimension $5$ in $\PP^5$). Breaking symmetry from $H_4$ to a proper subgroup such as $H_3 \times C_2$, $D_4$, or $2T \times 2T$ may clarify how much of the remaining $1{,}067$-node corridor below Miyaoka's bound is achievable.
+  \item \emph{Higher $H_4$-invariant degrees ($d = 36$ and $d = 40$).} At $d = 36$, the $H_4$-invariant space is $7$-dimensional with $4$ face-interior critical points (targeting $4 \times 3{,}600 + 2 \times 1{,}800 = 18{,}000$ vs.\ Chmutov's $17{,}976$); at $d = 40$, the $8$-dimensional family carries $8$ face-interior critical points (vs.\ Chmutov's $24{,}986$). Determining whether rigidity caps $k_{3600}$ at $d = 36$ or $d = 40$ is an attractive invariant-theoretic problem.
+  \item \emph{Odd dihedral families $D_{13}$ and $D_{15}$.} Extending the $D_{11}$-symmetric undecic breakthrough ($430 > 425$~\cite{Besevic2026}) to $d = 13$ (Chmutov: $732$, Varchenko: $829$) and $d = 15$ (Chmutov: $1{,}155$, Miyaoka: $1{,}306$) offers a complementary low-degree avenue where reflection symmetry may again surpass Chmutov's construction.
+\end{enumerate}
+
+\section*{Data and Code Availability}
+
+The standalone exact symbolic verifier (\texttt{verify\_12600.py}), the machine-checked Lean~4.36.0 formalization library, continuous-integration axiom checks, and the LaTeX source of this paper are publicly available at \url{https://github.com/ivan-fr/dotriacontic-12600-nodes}.
+
+\section*{Acknowledgements}
+
+The author thanks the Lean~4 and Mathlib communities for maintaining the formal verification ecosystem, and acknowledges computational assistance from Google Gemini during the preparation of the exact algebraic certificates and formal proofs.
+
+\begin{thebibliography}{99}
+
+\bibitem{Barth1996}
+W.~Barth, \emph{Two projective surfaces with many nodes, admitting the symmetries of the icosahedron}, J.\ Algebraic Geom.\ \textbf{5} (1996), no.~1, 173--186.
+
+\bibitem{Beauville1980}
+A.~Beauville, \emph{Sur le nombre maximum de points doubles d'une surface dans $\PP^3$ ($\mu(5)=31$)}, in: Journ\'ees de G\'eom\'etrie Alg\'ebrique d'Angers 1979, Sijthoff \& Noordhoff, Alphen aan den Rijn, 1980, pp.~207--215.
+
+\bibitem{Besevic2026}
+I.~Be\v{s}evi\'{c}, \emph{A projective undecic surface with $430$ ordinary double points}, preprint (2026), HexagonMath \texttt{2612.00368v1}; Zenodo \href{https://doi.org/10.5281/zenodo.24801511}{DOI: 10.5281/zenodo.24801511}.
+
+\bibitem{Besevic2026b}
+I.~Be\v{s}evi\'{c}, \emph{A projective icosic surface with $3{,}000$ real ordinary double points}, preprint (2026), GitHub repository \url{https://github.com/ivan-fr/icosic-3000-nodes}.
+
+\bibitem{Bonnafe2018}
+C.~Bonnaf\'e, \emph{Some singular curves and surfaces arising from invariants of complex reflection groups}, Exp.\ Math.\ \textbf{30} (2021), no.~3, 429--440; arXiv:1802.07577.
+
+\bibitem{BonnafeSarti2023}
+C.~Bonnaf\'e and A.~Sarti, \emph{Complex reflection groups and K3 surfaces II. The groups $G_{29}$, $G_{30}$ and $G_{31}$}, J.\ Pure Appl.\ Algebra \textbf{227} (2023), no.~5, 107268; arXiv:1906.03989.
+
+\bibitem{BreskeLabsVanStraten2007}
+S.~Breske, O.~Labs, and D.~van~Straten, \emph{Real line arrangements and surfaces with many real nodes}, in: Geometric Modeling and Algebraic Geometry (B.~J\"uttler and R.~Piene, eds.), Springer, Berlin, 2007, pp.~47--54; arXiv:math/0507234.
+
+\bibitem{Cayley1869}
+A.~Cayley, \emph{A memoir on cubic surfaces}, Philos.\ Trans.\ R.\ Soc.\ Lond.\ \textbf{159} (1869), 231--326.
+
+\bibitem{Chevalley1955}
+C.~Chevalley, \emph{Invariants of finite groups generated by reflections}, Amer.\ J.\ Math.\ \textbf{77} (1955), no.~4, 778--782.
+
+\bibitem{Chmutov1992}
+S.~V.~Chmutov, \emph{Examples of projective surfaces with many singularities}, J.\ Algebraic Geom.\ \textbf{1} (1992), no.~2, 191--196.
+
+\bibitem{Coxeter1973}
+H.~S.~M.~Coxeter, \emph{Regular Polytopes}, 3rd ed., Dover Publications, New York, 1973.
+
+\bibitem{deMouraUllrich2021}
+L.~de~Moura and S.~Ullrich, \emph{The Lean~4 theorem prover and programming language}, in: Automated Deduction---CADE~28 (A.~Platzer and G.~Sutcliffe, eds.), Lecture Notes in Comput.\ Sci.\ \textbf{12699}, Springer, Cham, 2021, pp.~625--635.
+
+\bibitem{Endrass1997}
+S.~Endra\ss{}, \emph{A projective surface of degree eight with $168$ nodes}, J.\ Algebraic Geom.\ \textbf{6} (1997), no.~2, 325--334.
+
+\bibitem{Escudero2016}
+J.~G.~Escudero, \emph{A construction of algebraic surfaces with many real nodes}, Ann.\ Mat.\ Pura Appl.\ (4) \textbf{195} (2016), no.~2, 571--583; arXiv:1107.3401.
+
+\bibitem{JaffeRuberman1997}
+D.~B.~Jaffe and D.~Ruberman, \emph{A sextic surface cannot have $66$ nodes}, J.\ Algebraic Geom.\ \textbf{6} (1997), no.~1, 151--168.
+
+\bibitem{Kummer1864}
+E.~E.~Kummer, \emph{\"Uber die Fl\"achen vierten Grades mit sechzehn singul\"aren Punkten}, Monatsber.\ K\"onigl.\ Preu\ss.\ Akad.\ Wiss.\ Berlin (1864), 246--260.
+
+\bibitem{Labs2005}
+O.~Labs, \emph{Hypersurfaces with many singularities: History, constructions, algorithms, visualizations}, Ph.D.\ dissertation, Johannes Gutenberg-Universit\"at Mainz, 2005.
+
+\bibitem{Labs2006}
+O.~Labs, \emph{A septic with $99$ real nodes}, Rend.\ Sem.\ Mat.\ Univ.\ Padova \textbf{116} (2006), 299--313; arXiv:math/0409348.
+
+\bibitem{Miyaoka1984}
+Y.~Miyaoka, \emph{The maximal number of quotient singularities on surfaces with given numerical invariants}, Math.\ Ann.\ \textbf{268} (1984), no.~2, 159--171.
+
+\bibitem{Sarti2001}
+A.~Sarti, \emph{Pencils of symmetric surfaces in $\PP_3$}, J.\ Algebraic Geom.\ \textbf{10} (2001), no.~4, 621--651.
+
+\bibitem{ShephardTodd1954}
+G.~C.~Shephard and J.~A.~Todd, \emph{Finite unitary reflection groups}, Canadian J.\ Math.\ \textbf{6} (1954), 274--304.
+
+\bibitem{Togliatti1940}
+E.~G.~Togliatti, \emph{Una notevole superficie di $5^\circ$ ordine con soli punti doppi isolati}, Beiblatt (Festschrift Rudolf Fueter) zur Vierteljschr.\ Naturforsch.\ Ges.\ Z\"urich \textbf{85} (1940), 127--132.
+
+\bibitem{Varchenko1983}
+A.~N.~Varchenko, \emph{On the semicontinuity of the spectrum and an upper bound for the number of singular points of the projective hypersurface}, Dokl.\ Akad.\ Nauk SSSR \textbf{270} (1983), no.~6, 1294--1297 (Russian); English transl., Soviet Math.\ Dokl.\ \textbf{27} (1983), 735--739.
+
+\end{thebibliography}
+
+\end{document}

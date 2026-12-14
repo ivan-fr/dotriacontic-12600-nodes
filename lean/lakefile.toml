@@ -1,0 +1,10 @@
+name = "Dotriacontic12600"
+version = "0.1.0"
+defaultTargets = ["Dotriacontic12600"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "Dotriacontic12600"

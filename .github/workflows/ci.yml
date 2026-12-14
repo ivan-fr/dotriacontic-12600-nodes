@@ -1,0 +1,52 @@
+name: Verify 12600-Nodal Dotriacontic Surface
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install SymPy and mpmath
+        run: pip install sympy mpmath
+      - name: Run standalone exact symbolic & 80-digit verifier
+        run: python3 verify_12600.py
+
+  verify-lean4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Fetch Mathlib cache and build Dotriacontic12600
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build Dotriacontic12600
+      - name: Audit axioms (zero sorryAx, zero native_decide)
+        working-directory: lean
+        run: |
+          lake env lean check_axioms.lean | tee axioms.log
+          ! grep -E "sorryAx|ofReduceBool|ofReduceNat|trustCompiler" axioms.log
+
+  verify-preprint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check pure 7-bit ASCII LaTeX source
+        run: python3 -c "data=open('paper/dotriacontic_12600_nodes.tex','rb').read(); bad=[b for b in data if b>=128]; assert not bad, f'Non-ASCII bytes: {len(bad)}'"
+      - name: Build PDF with Tectonic
+        uses: wtfjoke/setup-tectonic@v3
+      - name: Compile manuscript
+        working-directory: paper
+        run: tectonic -X compile dotriacontic_12600_nodes.tex
