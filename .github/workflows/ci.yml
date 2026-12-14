@@ -5,9 +5,11 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   verify-python:
+    name: "Stack 2: Exact Symbolic & 80-Digit Python Verifier"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,32 +23,49 @@ jobs:
         run: python3 verify_12600.py
 
   verify-lean4:
+    name: "Stack 1: Pure-Kernel Lean 4.36.0 + Mathlib Build & Strict Axiom Audit"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Install elan
         run: |
-          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch Mathlib cache and build Dotriacontic12600
         working-directory: lean
         run: |
+          lean --version
           lake exe cache get
           lake build Dotriacontic12600
       - name: Audit axioms (zero sorryAx, zero native_decide)
         working-directory: lean
         run: |
-          lake env lean check_axioms.lean | tee axioms.log
-          ! grep -E "sorryAx|ofReduceBool|ofReduceNat|trustCompiler" axioms.log
+          OUT=$(lake env lean check_axioms.lean 2>&1)
+          echo "$OUT"
+          if echo "$OUT" | grep -Eq "sorryAx|ofReduceBool|ofReduceNat|trustCompiler"; then
+            echo "ERROR: non-standard axiom detected!"
+            exit 1
+          fi
+          COUNT=$(echo "$OUT" | grep -c "depends on axioms:")
+          echo "Audited theorems: $COUNT"
+          test "$COUNT" -ge 20
 
   verify-preprint:
+    name: "Preprint: Pure 7-Bit ASCII Check & Tectonic PDF Build"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Check pure 7-bit ASCII LaTeX source
-        run: python3 -c "data=open('paper/dotriacontic_12600_nodes.tex','rb').read(); bad=[b for b in data if b>=128]; assert not bad, f'Non-ASCII bytes: {len(bad)}'"
-      - name: Build PDF with Tectonic
-        uses: wtfjoke/setup-tectonic@v3
-      - name: Compile manuscript
-        working-directory: paper
-        run: tectonic -X compile dotriacontic_12600_nodes.tex
+        run: |
+          python3 -c '
+          data = open("paper/dotriacontic_12600_nodes.tex", "rb").read()
+          bad = [i for i, b in enumerate(data) if b >= 128]
+          assert not bad, f"Non-ASCII bytes at {bad[:10]}"
+          print(f"Pure 7-bit ASCII verified ({len(data)} bytes)")
+          '
+      - name: Install Tectonic and compile paper
+        run: |
+          curl --proto "=https" --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          ./tectonic -X compile paper/dotriacontic_12600_nodes.tex
+          test -s paper/dotriacontic_12600_nodes.pdf
+          ls -lh paper/dotriacontic_12600_nodes.pdf
