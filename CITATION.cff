@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this formalization or verification code, please cite it as below."
 title: "A Rational H_4-Symmetric Degree-32 Projective Surface with 12,600 Real Conical Ordinary Double Points"
+version: "1.1.0"
 type: software
 authors:
   - family-names: "Bešević"
@@ -19,3 +20,4 @@ keywords:
   - 600-cell
   - Lean 4
   - formal verification
+  - interval arithmetic

@@ -21,3 +21,17 @@ import Dotriacontic12600
 #print axioms Dotriacontic12600.exists_12600_real_conical_A1_nodes
 #print axioms Dotriacontic12600.proj_singular_iff_mem_all12600Nodes
 #print axioms Dotriacontic12600.dotriacontic_exact_12600_A1_nodes
+#print axioms Dotriacontic12600.galSwap_V60_Z5
+#print axioms Dotriacontic12600.PhiMat_det_ne_zero
+#print axioms Dotriacontic12600.R32_Q5_poly_conj_fixed
+#print axioms Dotriacontic12600.S32_Q5_Phi_b_eq_zero
+#print axioms Dotriacontic12600.R32_poly_eval_eq
+#print axioms Dotriacontic12600.R32_poly_totalDegree
+#print axioms Dotriacontic12600.hasDerivAt_R32
+#print axioms Dotriacontic12600.hasDerivAt_R32_d
+#print axioms Dotriacontic12600.dotriacontic_P3C_exact_12600_A1_nodes
+#print axioms Dotriacontic12600.dotriacontic_rational_Q_exact_12600_A1_nodes
+#print axioms Dotriacontic12600.S32_irreducible_over_C
+#print axioms Dotriacontic12600.S32_squarefree_no_repeated_factor
+#print axioms Dotriacontic12600.R32_poly_irreducible_over_C
+#print axioms Dotriacontic12600.R32_poly_squarefree
